@@ -1,0 +1,133 @@
+# insightflow-ai
+
+![CI](https://github.com/fxhxyz4/insightflow-ai/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/github/license/fxhxyz4/insightflow-ai)
+![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
+![Tests](https://img.shields.io/badge/tests-45%20passed-brightgreen)
+![Last commit](https://img.shields.io/github/last-commit/fxhxyz4/insightflow-ai)
+![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)
+![CPU only](https://img.shields.io/badge/runs%20on-CPU%20only-lightgrey)
+
+A scheduled news digest agent (topic: Agentic AI).
+RSS feeds ▶ category classification ▶ ReAct agent with tools ▶ periodic report.
+
+- **Classification baseline:** TF-IDF + logistic regression (trained on weak labels from topic-specific feeds).
+- **AI method:** a local LLM (Phi-4-mini by default, Q4_K_M, CPU), zero-shot, output constrained by a grammar.
+- **Decision model:** [Jev](https://docs.typesafe.ai) (TypeSafe AI, a "System One" model, cloud API). It does not generate text: for a `choice` question it returns the category, probabilities for every category and a confidence value.
+- **Agent:** ReAct from scratch (a text loop of Thought/Action/Observation, no frameworks).
+- **Agent baseline:** the same model without tools (it cannot see the database, so it makes things up).
+- **Four classifiers** are compared under the same protocol on the same data: baseline, Phi-4-mini, Qwen3-4B, Jev.
+- **Daily classifier** (`--model auto`, the default): Jev if `TYPESAFE_API_KEY` is set (it also has an `other` class for sport/celebrity news), otherwise the offline baseline. If Jev is unreachable, the run falls back to the baseline so the report is still produced.
+
+## Installation (Python 3.12)
+
+```zsh
+uv venv --seed --python 3.12 .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # optional: TYPESAFE_API_KEY for Jev, schedule, ports
+```
+
+`.env` is read by every entry point (CLI, web, scheduler) and by `docker compose`; it is in `.gitignore`. Without a key everything works offline, Jev is simply skipped.
+The line `--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu` in `requirements.txt` provides prebuilt `llama-cpp-python` wheels (no compilation).
+
+## Usage
+
+| What                                                                  | Command                                                                         |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Check the feeds                                                       | `python -m src.ingest --check`                                                  |
+| Collect news                                                          | `python -m src.ingest`                                                          |
+| Data snapshot (for reproducibility)                                   | `python -m src.ingest --snapshot`                                               |
+| Restore the DB from a snapshot (clean clone)                          | `python -m src.ingest --restore`                                                |
+| Classify news (auto) and build the digest, no collection              | `python -m src.run_daily --no-ingest`                                           |
+| Prepare a sample for manual labelling                                 | `python -m eval.make_labelset`                                                  |
+| Label                                                                 | `python -m eval.label_cli`                                                      |
+| Classification evaluation                                             | `python -m eval.eval_classify --models phi qwen3 jev`                           |
+| Jev only (needs `TYPESAFE_API_KEY`, ~137 requests, well under a cent) | `python -m eval.eval_classify --models jev`                                     |
+| Confidence intervals of differences (bootstrap)                       | `python -m eval.compare`                                                        |
+| Agent evaluation                                                      | `python -m eval.eval_agent --models phi qwen3`                                  |
+| Tables for the report                                                 | `python -m eval.make_tables` (writes `docs/results_tables_ua.md`)               |
+| Chat with the agent (terminal)                                        | `python -m src.chat --trace`                                                    |
+| Web interface                                                         | `python -m web` ▶ http://127.0.0.1:8000                                         |
+| Daily report                                                          | `python -m src.run_daily [--model auto\|baseline\|jev\|phi --digest-model phi]` |
+| Tests (no model needed)                                               | `python -m pytest -q`                                                           |
+
+The same commands are available in the `Makefile` (`make restore`, `make classify`, `make eval-classify`, `make web`, etc.).
+
+**Clean clone, full reproducible run:**
+
+```zsh
+python -m src.ingest --restore       # data/news.db from the snapshot
+python -m src.run_daily --no-ingest  # categories for items that have none + digest
+python -m eval.eval_classify --models phi qwen3 jev && python -m eval.compare
+python -m eval.eval_agent --models phi qwen3 && python -m eval.make_tables
+```
+
+The notebook `notebooks/insightflow.ipynb` only runs these modules and shows the results.
+
+## Web interface
+
+A single page with no extra dependencies: the ready digest by category, a question box for the agent with the Thought/Action/Observation steps shown live, and buttons to rebuild the digest and to collect fresh news. Long actions run in the background, one at a time.
+
+```zsh
+python -m web                           # http://127.0.0.1:8000
+docker compose up -d --build web        # http://localhost:8000
+WEB_PORT=8081 docker compose up -d web  # if port 8000 is taken
+```
+
+The database must be classified before asking the agent (`python -m src.run_daily --no-ingest`).
+
+## Scheduling
+
+- **systemd (Linux):** `deploy/systemd/README.md`.
+- **Docker:** `docker compose up -d --build scheduler`. The database (a SQLite file), reports and models live in `./data`, `./reports`, `./models`.
+  Web: `docker compose up -d --build web`. Chat: `docker compose run --rm chat`. Browse the DB in a browser: `docker compose --profile tools up db-browser` (then open http://localhost:8080).
+
+## Reproducibility
+
+- `SEED` in `config/config.py`, `temperature=0`, pinned versions in `requirements.txt`.
+- Jev is a hosted model: the API only offers the `jev-latest` / `jev-preview` aliases, but every response names the exact build (`jev-1.14.0`). It is saved in `eval/results/jev.json` (`model_version`) together with the confidence and probabilities for every item.
+- Data: RSS feeds change daily, so the source of truth is the snapshot `data/snapshot/<date>.jsonl` and `eval/labelset.csv`.
+  `--restore` takes the newest snapshot (`2026-12-01.jsonl`, 1423 items from 27 feeds, including all of `2026-11-07.jsonl`
+  on which the labelling was done). Always run `--restore` before `--snapshot` after collecting into an empty DB.
+  On a clean clone, `python -m src.ingest --restore` creates `data/news.db` from the snapshot, and the evaluations then work.
+- The test set was labelled by hand (rules: `docs/labeling.md`). It has 137 news items (another 47 are labelled `other` and are not part of the comparison).
+
+## Results
+
+Full tables: `docs/results_tables_ua.md` (generated by `python -m eval.make_tables`; for Jev it also adds accuracy vs confidence threshold).
+
+| Method                           | accuracy  | macro-F1  | F1 mixed  | F1 thematic | s/item |
+| -------------------------------- | --------- | --------- | --------- | ----------- | ------ |
+| TF-IDF + LogReg (baseline)       | 0.745     | 0.767     | 0.367     | 0.887       | 0.01   |
+| Phi-4-mini (Q4_K_M, local CPU)   | 0.752     | 0.738     | 0.714     | 0.734       | 2.2    |
+| Qwen3-4B (Q4_K_M, local CPU)     | 0.701     | 0.669     | 0.278     | 0.763       | 3.5    |
+| **Jev 1.14.0 (TypeSafe, cloud)** | **0.905** | **0.910** | **0.821** | **0.933**   | 0.42   |
+
+137 hand-labelled items, run of 2026-12-01; the baseline is trained on 1092 weakly labelled items.
+Jev is the only method that beats the baseline overall beyond sampling noise: accuracy +0.161 [+0.080; +0.241]
+(paired bootstrap, 95% CI). On mixed feeds Jev (+0.333 accuracy) and Phi (+0.259) are both clearly better than the
+baseline; on topic-specific feeds the baseline is already strong, and the local LLMs are worse than it there.
+The most frequent Jev error is world ▶ economics (sanctions, trade, oil). The whole Jev evaluation used
+71 321 input tokens (about $0.003). Speeds are not directly comparable: Jev runs on TypeSafe's servers, the LLMs on a
+laptop CPU. Agent with tools: Phi 14/15 and Qwen3 14/15 queries (90 s and 153 s per query), versus 0/15 without tools;
+both failures are marketing queries where the model ran out of steps after a correct tool call.
+
+## Structure
+
+```
+insightflow-ai/
+├── config/              settings: feeds, categories, models, prompts, Jev, .env loader
+├── src/                 application: ingest, classifiers, ReAct agent and tools, digest, scheduler, chat
+├── web/                 web UI: HTTP server (python -m web) and static page (static/)
+├── eval/                evaluation: hand-labelled test set, agent queries, comparison scripts
+│   └── results/         raw predictions and summaries of every run
+├── data/
+│   └── snapshot/        frozen news data (JSONL), the source of truth; news.db is rebuilt from it
+├── reports/             generated daily digests (not in git)
+├── docs/                labelling rules, agent tool analysis, result tables
+├── notebooks/           notebook that runs the evaluation and plots results
+├── tests/               pytest with a fake LLM and a fake Jev API (no network, no models)
+├── deploy/systemd/      service and timer for daily runs
+└── .github/workflows/   CI: lint, import check, tests
+```
