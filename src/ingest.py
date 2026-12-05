@@ -181,7 +181,7 @@ def restore(snapshot_path=None, db_path=DB_PATH):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--check", action="store_true", help="лише перевірити фіди")
     ap.add_argument("--snapshot", action="store_true", help="вивантажити БД у JSONL")
     ap.add_argument("--restore", action="store_true", help="відновити БД зі знімка JSONL")

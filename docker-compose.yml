@@ -46,11 +46,16 @@ services:
     <<: *app
     profiles: ["tools"]
     command: ["python", "-m", "eval.eval_classify"]
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./models:/models
+      - ./eval/results:/app/eval/results
 
   db-browser:
     image: coleifer/sqlite-web
     profiles: ["tools"]
-    ports: ["8080:8080"]
+    ports: ["127.0.0.1:8080:8080"]
     environment:
       SQLITE_DATABASE: news.db
     volumes:

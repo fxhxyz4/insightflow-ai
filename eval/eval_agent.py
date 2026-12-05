@@ -125,15 +125,15 @@ def saved_summaries(results_dir):
 
 def main():
     global RESULTS
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--models", nargs="+", required=True, choices=list(MODELS))
     ap.add_argument("--db", default=str(DB_PATH))
     ap.add_argument("--limit", type=int, default=None, help="лише перші N запитів (проба)")
     ap.add_argument(
         "--legacy",
         action="store_true",
-        help="агент до доробки: без повернення результату інструмента при вичерпанні кроків\n"
-        "і з жорстким обрізанням build_digest (для порівняння до/після)",
+        help="агент до доробки: без повернення результату інструмента при вичерпанні кроків,\n"
+        "без захисту від повторних викликів і з жорстким обрізанням build_digest (для порівняння до/після)",
     )
     args = ap.parse_args()
     if args.limit:
@@ -152,7 +152,12 @@ def main():
 
         llm = LLM(name)
         variant = "legacy" if args.legacy else "improved"
-        agent = Agent(llm, Toolbox(db_path=args.db, llm=None, fit=not args.legacy).registry, fallback=not args.legacy)
+        agent = Agent(
+            llm,
+            Toolbox(db_path=args.db, llm=None, fit=not args.legacy).registry,
+            fallback=not args.legacy,
+            no_repeat=not args.legacy,
+        )
         rows = []
         for q in queries:
             titles = expected_titles(q, args.db)

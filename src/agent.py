@@ -27,6 +27,11 @@ Final Answer: <answer in the language of the user's question, based only on the 
 Stop generating after you output an Action line -- wait for the real observation."""
 
 
+REPEAT_NOTE = (
+    "NOTE: you already called {call} and its result is above. "
+    "Do not repeat it: use the observations you have and write the Final Answer now."
+)
+
 FALLBACK_NOTE = (
     "Агент не встиг сформулювати відповідь за відведену кількість кроків. "
     "Нижче – результат останнього інструмента (новини з бази без змін):"
@@ -43,8 +48,9 @@ def parse_action(text):
 
 
 class Agent:
-    def __init__(self, llm, tools, max_steps=6, fallback=True):
-        self.llm, self.tools, self.max_steps, self.fallback = llm, tools, max_steps, fallback
+    def __init__(self, llm, tools, max_steps=6, fallback=True, no_repeat=True):
+        self.llm, self.tools, self.max_steps = llm, tools, max_steps
+        self.fallback, self.no_repeat = fallback, no_repeat
 
     def system_prompt(self):
         return SYSTEM_TEMPLATE.format(
@@ -88,7 +94,10 @@ class Agent:
                     continue
                 last_text = text.strip()
                 break
-            if name not in self.tools:
+            repeated = self.no_repeat and {"tool": name, "arg": arg} in tool_calls
+            if repeated:
+                obs = REPEAT_NOTE.format(call=f"{name}({arg})")
+            elif name not in self.tools:
                 obs = f"ERROR: unknown tool '{name}'. Available: {', '.join(self.tools)}"
             else:
                 try:
@@ -96,7 +105,7 @@ class Agent:
                 except Exception as e:
                     obs = f"ERROR: {type(e).__name__}: {e}"
             tool_calls.append({"tool": name, "arg": arg})
-            add({"role": "tool", "tool": name, "arg": arg, "result": obs})
+            add({"role": "tool", "tool": name, "arg": arg, "result": obs, "repeated": repeated})
             if verbose:
                 print(f"[інструмент] {name}({arg!r}) -> {obs[:300]}\n")
             messages.append({"role": "assistant", "content": text.strip()})
@@ -110,7 +119,9 @@ class Agent:
                 (
                     e["result"]
                     for e in reversed(trace)
-                    if e["role"] == "tool" and not e["result"].startswith(("ERROR", "No news found"))
+                    if e["role"] == "tool"
+                    and not e["repeated"]
+                    and not e["result"].startswith(("ERROR", "No news found"))
                 ),
                 None,
             )

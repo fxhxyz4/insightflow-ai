@@ -98,7 +98,7 @@ def run_jev(test, results):
 
 def main():
     global RESULTS
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument(
         "--models",
         nargs="*",
