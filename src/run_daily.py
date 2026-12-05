@@ -73,7 +73,7 @@ def run(
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument(
         "--model",
         default=DEFAULT_CLASSIFIER,

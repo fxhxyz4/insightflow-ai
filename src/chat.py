@@ -8,7 +8,7 @@ from src.tools import Toolbox
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--model", default=DEFAULT_MODEL, choices=list(MODELS))
     ap.add_argument("--trace", action="store_true", help="показувати кроки агента (Thought/Action/Observation)")
     ap.add_argument("--llm-digest", action="store_true", help="саммарі в build_digest від LLM (повільніше)")

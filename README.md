@@ -4,7 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/github/license/fxhxyz4/insightflow-ai)
 ![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
-![Tests](https://img.shields.io/badge/tests-45%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-48%20passed-brightgreen)
 ![Last commit](https://img.shields.io/github/last-commit/fxhxyz4/insightflow-ai)
 ![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)
 ![CPU only](https://img.shields.io/badge/runs%20on-CPU%20only-lightgrey)

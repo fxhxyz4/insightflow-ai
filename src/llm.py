@@ -1,7 +1,22 @@
+import re
+
 from config.config import SEED
 from config.runtime import MODELS, N_CTX
 
 EMPTY_THINK = "<think>\n\n</think>\n\n"
+NO_THINK = " /no_think"
+THINK_BLOCK = re.compile(r"<think>.*?(</think>|$)\s*", re.S)
+
+
+def disable_thinking(messages):
+    if not messages or messages[-1]["role"] != "user":
+        return messages
+    last = messages[-1]
+    return [*messages[:-1], {**last, "content": last["content"] + NO_THINK}]
+
+
+def strip_thinking(text):
+    return THINK_BLOCK.sub("", text or "").lstrip()
 
 
 class LLM:
@@ -20,8 +35,12 @@ class LLM:
         self._grammars = {}
 
     def chat(self, messages, max_tokens=256, stop=None):
+        no_think = self.spec.get("empty_think")
+        if no_think:
+            messages = disable_thinking(messages)
         out = self._llm.create_chat_completion(messages=messages, max_tokens=max_tokens, temperature=0.0, stop=stop)
-        return out["choices"][0]["message"]["content"]
+        text = out["choices"][0]["message"]["content"] or ""
+        return strip_thinking(text) if no_think else text
 
     def choose(self, messages, choices):
         from llama_cpp import LlamaGrammar

@@ -155,3 +155,33 @@ def test_build_digest_fits_without_cutting_mid_item(tmp_path):
     tb = Toolbox(db_path=db)
     out = tb.build_digest("design")
     assert len(out) <= 1800 and out.rstrip().splitlines()[-1].strip().startswith("https://")
+
+
+def test_agent_blocks_repeated_tool_call():
+    calls = []
+    tools = {"build_digest": lambda a: calls.append(a) or "1. **World headline** (BBC, 2026-12-04)"}
+    llm = FakeLLM(
+        replies=["Action: build_digest(world)", "Action: build_digest(world)", "Final Answer: World headline"]
+    )
+    res = Agent(llm, tools, max_steps=4).run("world?")
+    assert calls == ["world"] and res["finished"]
+    assert "already called build_digest(world)" in llm.chat_calls[2][-1]["content"]
+
+
+def test_agent_repeat_guard_off_in_legacy_mode():
+    calls = []
+    tools = {"build_digest": lambda a: calls.append(a) or "ok"}
+    llm = FakeLLM(replies=["Action: build_digest(world)"] * 3)
+    Agent(llm, tools, max_steps=3, fallback=False, no_repeat=False).run("world?")
+    assert calls == ["world"] * 3
+
+
+def test_qwen_thinking_is_disabled_and_stripped():
+    from src.llm import disable_thinking, strip_thinking
+
+    msgs = [{"role": "system", "content": "s"}, {"role": "user", "content": "hi"}]
+    out = disable_thinking(msgs)
+    assert out[-1]["content"] == "hi /no_think" and msgs[-1]["content"] == "hi"
+    assert strip_thinking("<think>\nplan\n</think>\n\nFinal Answer: x") == "Final Answer: x"
+    assert strip_thinking("<think>\nnever closed because of max_tokens") == ""
+    assert strip_thinking("Final Answer: y") == "Final Answer: y"
