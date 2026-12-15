@@ -33,12 +33,12 @@ services:
       <<: *env
       HOST: "0.0.0.0"
       PORT: "8000"
-      WEB_MODEL: ${WEB_MODEL:-phi}
+      WEB_MODEL: ${WEB_MODEL:-qwen3}
 
   chat: # docker compose run --rm chat
     <<: *app
     profiles: ["tools"]
-    command: ["python", "-m", "src.chat", "--model", "phi"]
+    command: ["python", "-m", "src.chat", "--model", "qwen3"]
     stdin_open: true
     tty: true
 

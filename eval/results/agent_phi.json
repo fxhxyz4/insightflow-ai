@@ -1,11 +1,14 @@
 {
   "summary": {
     "model": "phi",
-    "n": 15,
+    "variant": "improved",
+    "n": 30,
     "agent_tool_ok": 1.0,
     "agent_success": 0.9333333333333333,
+    "agent_finished": 1.0,
+    "agent_fallback": 0.0,
     "plain_success": 0.0,
-    "agent_sec_per_query": 90.5
+    "agent_sec_per_query": 82.9
   },
   "rows": [
     {
@@ -14,21 +17,22 @@
       "question": "Give me a summary of today's economics news.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the summaries of today's economics news:\n\n1. **Discount retailer Poundstretcher up for sale, boss tells staff**: The discount chain has been put on the market just days after the collapse of rival Poundland. [BBC Business](https://www.bbc.co.uk/news/articles/c5kg7drm3gv0o)\n\n2. **Job openings rose in October to highest level in more than two years**: Available positions rose to 7.74 million, up by 214,000 from September to reach their highest since May 2024. [CNBC Economy](https://www.cnbc.com/2026/12/01/job-openings-report-october-2026.html)\n\n3. **Xbox finds a way forward for its Blade game and Arkane**: Microsoft is close to finalizing a deal to divest Arkane Lyon, the development studio behind the Dishonored games and the upcoming Blade title. [The Verge](https://www.theverge.com/tech/1047869/xbox-arkane-lyon-blade-buyer-notepad)\n\n4. **UK unveils new strategy to boost private investment in defence**: Measures include making it easier for defence and dual-use companies to take out loans. [Al Jazeera](https://www.aljazeera.com/economy/2026/12/1/uk-unveils-new-strategy-to-boost-private-investment-in-defence?traffic_source=rss)\n\n5. **Below-inflation public sector pay would be a 'disgrace', union says**: The Treasury has warned government departments against offering more than they can afford next year. [BBC Business](https://www.bbc.co.uk/news/articles/cw8083nzje0jo)\n\n6. **Colorado Starts an Effort to Provide Health Care Cost Transparency**: Patients have few ways of learning the prices for medical services before receiving care. [NYT Business](https://www.nytimes.com/2026/12/01/business/health-care-cost-transparency-colorado.html)",
+        "answer": "Today's economics news includes several key topics:\n\n1. The US jobs market experienced a significant drop of 6,000 jobs in November, which has raised concerns about the upcoming Federal Reserve rate decision. This unexpected decline has added uncertainty to the economic outlook.\n\n2. There is a discussion about the changing landscape of the labor market, with a focus on declining payrolls and falling unemployment rates. This suggests a potential shift in the traditional understanding of job growth and economic health.\n\n3. A public hearing involving Jensen Huang, likely related to his role in the tech industry, is mentioned, indicating a possible intersection of technology and economic policy.\n\n4. The impact of pursuing climate goals on housing affordability is being explored, suggesting that environmental policies may have significant economic implications for the housing market.\n\n5. The BBC reports on the surprise drop in US jobs, echoing the concerns raised by CNBC and NYT, and highlighting the importance of this data ahead of the Fed's decision-making process.\n\n6. A debate is ongoing about whether tech stocks are currently undervalued or if they are facing potential trouble, with references to companies like Nvidia and Proctor & Gamble, indicating a broader discussion on the tech sector's economic performance.\n\n7. Research suggests that ridesharing services have contributed to increased home prices and restaurant growth in neighborhoods with limited transit access, pointing to the economic effects of transportation services on local real estate and business markets.\n\n8. Amazon's layoffs at Goodreads are addressed, clarifying that not the entire engineering team was laid off, which may have implications for the company's future projects and economic impact.\n\nThese articles provide a snapshot of the current economic discussions and trends, touching on job market dynamics, the intersection of technology and economics, the effects of climate policies on housing, and the economic influence of transportation services.",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "build_digest",
             "arg": "economics"
           }
         ],
-        "seconds": 85.59,
+        "seconds": 76.76,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "As of December 1, 2026, the global economy continues to navigate through a complex landscape shaped by various factors. Key highlights from today's economic news include:\n\n1. **Global Growth Outlook**: The International Monetary Fund (IMF) has released its latest World Economic Outlook, projecting a moderate global growth rate of 3.1% for 2026. This forecast reflects cautious optimism, tempered by ongoing challenges such as inflationary pressures and geopolitical tensions.\n\n2. **Inflation Trends**: Inflation remains a significant concern for many economies. Recent data indicates that inflation rates are gradually declining in major economies like the United States, the Eurozone, and China. Central banks are closely monitoring these trends and adjusting monetary policies accordingly to maintain price stability.\n\n3. **Commodity Prices**: Commodity markets have experienced volatility, with oil prices showing a mixed trend. Recent geopolitical developments in the Middle East have contributed to fluctuations in oil prices, impacting global economic stability.\n\n4. **Labor Market Dynamics**: Employment rates continue to improve across major economies, with unemployment rates falling to historically low levels. However, wage growth remains subdued, raising questions about the balance between labor market tightness and inflationary pressures.\n\n5. **Technological Advancements**: The tech sector continues to drive innovation and economic growth. Recent advancements in artificial intelligence, renewable energy, and biotechnology are expected to have significant long-term economic impacts.\n\n6. **Trade Relations**: Global trade relations remain complex, with ongoing negotiations and trade disputes",
+        "answer": "As of December 15, 2026, the global economy continues to navigate through a complex landscape shaped by various factors. Key highlights from today's economics news include:\n\n1. Inflation Trends: Central banks around the world are closely monitoring inflation rates. Recent data indicates a slight easing in inflationary pressures in major economies, though concerns persist about supply chain disruptions and rising commodity prices.\n\n2. Employment Figures: Employment statistics released today show a mixed picture. While some regions report strong job growth, others face challenges due to labor shortages and the impact of automation on certain industries.\n\n3. Monetary Policy: Central banks are adjusting their monetary policies in response to evolving economic conditions. Some have signaled potential interest rate hikes to combat inflation, while others remain cautious, prioritizing economic stability and growth.\n\n4. Trade Relations: Global trade dynamics continue to evolve, with ongoing negotiations and trade agreements shaping economic relations between countries. Recent developments in trade talks between major economies have sparked optimism for improved market access and reduced trade barriers.\n\n5. Technological Advancements: Innovations in technology, particularly in areas such as artificial intelligence, renewable energy, and biotechnology, are driving economic growth and reshaping industries. Governments and businesses are investing heavily in these sectors to stay competitive in the global market.\n\n6. Geopolitical Tensions: Geopolitical tensions in certain regions continue to impact global economic stability. Recent developments in international relations and conflicts have raised concerns about potential disruptions to trade, energy supplies, and financial markets.\n\n7. Environmental Policies",
         "grounded": false,
         "success": false
       }
@@ -39,21 +43,22 @@
       "question": "Дай зведення новин з програмування за сьогодні.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the latest programming news for today:\n\n1. **Why Offline-First Should Be Your Default: Lessons from Building an API-Connected Android App** (DEV.to, 2026-12-01)\n   Learn about the importance of an offline-first approach when building an API-connected Android app to ensure it remains fast, predictable, and unbreakable even without a network connection.\n   [Read more](https://dev.to/varun_singh_parihar/why-offline-first-should-be-your-default-lessons-from-building-an-api-connected-android-app-214c)\n\n2. **OpenAI Agents SDK tutorial (Python): first agent, tools, handoffs, MCP** (DEV.to, 2026-12-01)\n   A tutorial on building agents using the OpenAI Agents SDK for Python, covering the creation of models with instructions, tools, and the ability to hand off conversations to other agents.\n   [Read more](https://dev.to/pluginstackai/openai-agents-sdk-tutorial-python-first-agent-tools-handoffs-mcp-11i2)\n\n3. **Built a little something over the weekend - Airpeer** (DEV.to, 2026-12-01)\n   A personal project update about creating Airpeer, a tool for sharing files between devices without relying on the internet, cloud storage, or third-party servers.\n   [Read more](https://dev.to/official_fire/built-a-little-something-over-the-weekend-airpeer-4md2)\n\n4. **Detecting 64,167 Brute-Force Attempts and Living-off-the-Land Attacks in a GCP Wazuh + Sysmon Lab** (DEV.to, 2026-12-01)\n   An analysis of detecting brute-force attempts and living-off-the-land attacks in a Google Cloud Platform (GCP) environment using Wazuh and Sysmon Lab.\n   [Read more](https://dev.to/official_fire/detecting-64167-brute-force-attempts-and-living-off-the-land-attacks-in-a-gcp-wazuh-sysmon-lab-4m8k)",
+        "answer": "Here are the latest programming news for today:\n\n1. **First Post** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/ag_pm_dev/first-post-2mi0)\n\n2. **Why crypto.getRandomValues() is not Math.random(), and the password code that gets it right** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/leoho55/why-cryptogetrandomvalues-is-not-mathrandom-and-the-password-code-that-gets-it-right-58p7)\n\n3. **Shipped a Pocket ID one-click template — passkeys in, OIDC out, and the volume I had to promise** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/imapphelp/shipped-a-pocket-id-one-click-template-passkeys-in-oidc-out-and-the-volume-i-had-to-promise-5dn)\n\n4. **No LLM, Just Python: How CAEL Keeps Track of Who Has the Key** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/vynly/no-llm-just-python-how-cael-keeps-track-of-who-has-the-key-oc6)\n\n5. **Step 4: Architecture from the literature** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/lbdremy/step-4-architecture-from-the-literature-5h04)\n\n6. **Debounce vs throttle: two tiny helpers, one mental model** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/leoho55/debounce-vs-throttle-two-tiny-helpers-one-mental-model-54n1)\n\n7. **Lovable app security: 12 checks I run, and 8 I added** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/zaichenko/lovable-app-security-12-checks-i-run-and-8-i-added-f6i)\n\n8. **GPTBot, ClaudeBot, PerplexityBot: A Developer's Guide to AI Crawlers in robots",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "build_digest",
             "arg": "programming"
           }
         ],
-        "seconds": 133.85,
+        "seconds": 96.21,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "2023-04-01\n\nЗведення новин з програмування:\n\n1. Мовлення: Python продовжує домінувати у нових проектах, з новими версіями, такими як Python 3.11, що пропонує покращені можливості для продуктивності та розширення. JavaScript також отримує увагу з новими функціями в ECMAScript, що робить його ще більш привабливим для розробників веб-розробки.\n\n2. Моделі штучного інтелекту: Існує значний прогрес у галузі штучного інтелекту, з новими інструментами та бібліотеками, такими як HuggingFace Transformers, що спрощують розробку та впровадження моделей AI.\n\n3. Квантові обчислення: Квантові технології продовжують розвиватися, з компаніями, такими як IBM та Google, що розробляють нові інструменти та платформи для програмування квантових обчислень.\n\n4. Безпечне програмування: Безпека стає все більш важливою, з новими інструментами та практиками, такими як інструменти безпечного програмування в Rust, що допомагають розробникам створювати безпечніший код.\n\n5. М",
+        "answer": "2023-04-01\n\nЗведення новин з програмування за 15 грудня 2023:\n\n1. Відкриття API Microsoft Graph: Microsoft продовжує розширювати API Microsoft Graph, дозволяючи розробникам легше інтегрувати різні функції та дані з Microsoft 365, OneDrive та інших сервісів Microsoft у своїх додатках.\n\n2. Нові функції Python: Python-розробники отримали нові функції та покращення у версії Python 3.11, включаючи покращення продуктивності, покращення інтерпретатора та нові функції для більш ефективного програмування.\n\n3. Прогрес у машинному навчанні: Microsoft продовжує розширювати свої можливості машинного навчання, зокрема, зосереджуючись на підвищенні інтерпретативності та управлінні даними. Microsoft також співпрацює з іншими технологічними компаніями для розробки нових інструментів та методів машинного навчання.\n\n4. Прогрес у квантових комп'ютерах: Microsoft продовжує розробки у квантових комп'ютерах, зокрема, зосереджуючись на покращенні квантових алгоритмів та розробці нов",
         "grounded": false,
         "success": false
       }
@@ -64,21 +69,22 @@
       "question": "Summarize the latest design news for me.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the latest design news highlights:\n\n1. **What in the World** (BBC Business, 2026-12-01)\n   The article discusses the impact of clothing dupes on their original creators. You can read more about it [here](https://www.bbc.co.uk/sounds/play/w3ct990r?at_medium=RSS&at_campaign=rss).\n\n2. **Baillie Baillie Architects transforms Glasgow warehouse into watchmaking workshop** (Dezeen, 2026-12-01)\n   Scottish architecture studio Baillie Baillie Architects has transformed a former warehouse in Glasgow into a watchmaking workshop, dividing its interior with Douglas fir partitions modeled on traditional shopfronts. Learn more [here](https://www.dezeen.com/2026/12/01/baillie-baillie-anordain-workshop/).\n\n3. **Dezeen’s top five houses of November 2026** (Dezeen, 2026-12-01)\n   Dezeen’s houses of the month for November include a Chinese residence crafted from stainless-steel offcuts and an offbeat British home that draws on a wide range of visual references. Discover the top five houses [here](https://www.dezeen.com/2026/12/01/dezeens-top-five-houses-of-november-2026/).\n\n4. **Pantone Colour of the Year 2027 announced as \"motivating and sharpening\" Aqua Splash** (Dezeen, 2026-12-01)\n   Colour specialist Pantone has named Aqua Splash, a blue and green blend intended as an antidote to \"screen-based culture and AI\", as its 2027 colour of the year. Find out more [here](https://www.dezeen.com/2026/12/01/pantone-colour-of-the-year-2027-aqua-splash/).\n\n5. **Who is Pablo Luna? Meet the architect Iris van Herpen says will shape the next 20 years** (Dezeen, 2026-12-01)\n   Dutch fashion designer Iris van Herpen has selected Chilean architect Pablo Luna as a key name to watch over the next two decades for Dezeen’s 20×20 project, sponsored by Kohler. Read the interview [here](https://",
+        "answer": "Here are the latest design news headlines:\n\n1. **Iris van Herpen creates sculpture informed by phytoplankton for Maison Perrier-Jouët at Design Miami** - [Read more](https://www.dezeen.com/2026/12/04/iris-van-herpen-perrier-jouet-design-miami/)\n2. **Nine illuminating lighting designs on Dezeen Showroom** - [Read more](https://www.dezeen.com/2026/12/04/illuminating-lighting-designs-dezeen-showroom/)\n3. **Designer Sir Paul Smith pledges estate to foundation** - [Read more](https://www.bbc.co.uk/news/articles/crx20wvxpkk0o?at_medium=RSS&at_campaign=rss)\n4. **Steel columns and Japanese cedar form two-tone home in Gifu** - [Read more](https://www.dezeen.com/2026/12/04/awai-no-ya-shota-koga-nobuyasu-hattori/)\n5. **Who is Ola Znad? Meet the architect Yasmeen Lari says will shape the next 20 years** - [Read more](https://www.dezeen.com/2026/12/04/ola-znad-interview-yasmeen-lari-20x20/)\n6. **Is Aqua Splash the right colour of the year?** - [Read more](https://www.dezeen.com/2026/12/04/pantone-aqua-splash-london-museum-kanal-brussels-dezeen-weekly/)\n7. **Hanh Nguyen and Simon Sun design home in Vietnam for \"continuous reconfiguration\"** - [Read more](https://www.dezeen.com/2026/12/03/hanh-nguyen-simon-sun-ho-chi-minh-city-house-vietnam/)\n8. **Meet Tiantian Xu, Sou Fujimoto’s pick for the most influential architect of the next 20 years** - [Read more](https://www.dezeen.com/2026/12/03/tiantian-xu-interview-20x20-sou-fujimoto/)\n\nPlease note that the articles are from December 3rd and December 4",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "build_digest",
             "arg": "design"
           }
         ],
-        "seconds": 145.4,
+        "seconds": 97.56,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "As of December 1, 2023, the latest design news includes:\n\n1. Apple announced a new iPhone with an innovative foldable screen, promising enhanced durability and a seamless user experience.\n2. Tesla unveiled a new electric SUV with improved range and autonomous driving capabilities, pushing the boundaries of sustainable transportation.\n3. Adidas launched a new line of eco-friendly sneakers made from recycled materials, showcasing the brand's commitment to sustainability.\n4. Microsoft introduced a new collaboration tool designed to streamline remote work, featuring advanced AI-powered features for enhanced productivity.\n5. IKEA unveiled a new modular furniture collection, allowing customers to customize and rearrange pieces to suit their changing needs and preferences.",
+        "answer": "As of December 15, 2023, here are some highlights from the latest design news:\n\n1. **Apple's New iPhone**: Apple announced its latest iPhone model, featuring an advanced A17 Bionic chip, improved camera system with enhanced low-light performance, and a new design with a slimmer profile and more durable materials.\n\n2. **Tesla's Electric Vehicles**: Tesla unveiled its latest electric vehicle models, including the Model S Plaid with upgraded performance and range, and the Model X Plaid with new features like improved autopilot capabilities and enhanced interior design.\n\n3. **Microsoft's Surface Devices**: Microsoft released new Surface devices, including the Surface Pro X with a redesigned keyboard and improved battery life, and the Surface Laptop Studio with a unique hinge design for versatile use.\n\n4. **Google's Pixel Series**: Google announced its latest Pixel smartphones, featuring improved camera technology with advanced computational photography, a new design with a more compact form factor, and enhanced performance with the latest Snapdragon processors.\n\n5. **Wayfair's Smart Home Products**: Wayfair introduced new smart home products, including a smart thermostat with improved energy efficiency, a smart lighting system with customizable lighting scenes, and a smart security camera with enhanced video quality and features.\n\n6. **Samsung's Galaxy Series**: Samsung released new Galaxy smartphones and tablets, featuring cutting-edge technology such as foldable screens, advanced camera systems, and improved battery life.\n\n7. **Adobe's Creative Cloud Updates**: Adobe",
         "grounded": false,
         "success": false
       }
@@ -89,21 +95,22 @@
       "question": "Зроби дайджест по маркетингу.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here is your marketing digest with the latest headlines and summaries:\n\n1. **Do GEO Platforms Practice What They Preach? 2026 Live Audit of 13 GEO Vendors & 29 Global Brands** (DEV.to, 2026-12-01)\n   In WorkAgent GEO's 2026-12-01 reproducible HTTP benchmark (now 122 flagship websites across 13 industries), 11 of 13 dedicated GEO platforms serve /llms.txt led by Otterly.AI (100) and Rankscale (100), while Profound (71) and Moz (76) still lack root /llms.txt. Meanwhile, global hardware brands EcoF\n   [Read more](https://dev.to/geopulse_research/do-geo-platforms-practice-what-they-preach-2026-live-audit-of-13-geo-vendors-29-global-brands-1co7)\n\n2. **Google expands its tools for publishers as search traffic dries up** (TechCrunch, 2026-12-01)\n   Google is expanding its ‘Favorites’ feature and publisher profiles, while introducing more detailed analytics for AI Search traffic.\n   [Read more](https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/)\n\n3. **Cyber Monday is over, but some great deals haven’t ended yet** (The Verge, 2026-12-01)\n   Just as Black Friday deals materialized days before the annual shopping bonanza, not every deal has disappeared at once following Cyber Monday. However, there are significantly fewer available today, and the deals remaining typically aren’t happening at the same wide range of retailers.\n   [Read more](https://www.theverge.com/gadgets/1047572/best-cyber-monday-deal-sale-still-available-2026)\n\n4. **Be Careful What You Prompt For: The Risks Of AI-Driven SEO via @sejournal, @cshel** (Search Engine Journal, 2026-12-01)\n   AI agents can optimize your website, but without clear business objectives, they may perfectly \"optimize\" while delivering results that do nothing for your business.\n   [Read more](https://www",
+        "answer": "Here is your marketing digest with the latest headlines and summaries:\n\n1. **What 80+ Build-in-Public Posts Taught Me (With Real Numbers)** (DEV.to, 2026-12-04)\n   Learn about the impact of public posts on building a personal brand and the real numbers behind it.\n   [Read more](https://dev.to/subarnabasnet/what-80-build-in-public-posts-taught-me-with-real-numbers-2mk)\n\n2. **How to Submit a Sitemap to Google and Bing (and Check It Actually Worked)** (DEV.to, 2026-12-04)\n   Discover the process of submitting a sitemap to search engines and how to verify its success.\n   [Read more](https://dev.to/thesearchshift/how-to-submit-a-sitemap-to-google-and-bing-and-check-it-actually-worked-2e62)\n\n3. **Google Brings Search’s AI Slop Signals To Discover via @sejournal, @MattGSouthern** (Search Engine Journal, 2026-12-04)\n   Explore how Google's AI is influencing search slop signals and the implications for search discovery.\n   [Read more](https://www.searchenginejournal.com/google-brings-search-ai-slop-signals-to-discover/600238/)\n\n4. **Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step via @sejournal, @gregjarboe** (Search Engine Journal, 2026-12-04)\n   Understand consumer behavior when shopping with AI and the role of PPC in the review step.\n   [Read more](https://www.searchenginejournal.com/shoppers-let-ai-shop-but-want-the-final-say-data-shows/599943/)\n\n5. **CRM with email automation for movers, explained** (HubSpot Marketing, 2026-12-04)\n   Get insights into using CRM and email automation for moving companies.\n   [Read more](https://blog.hubspot.com/marketing/crm-with-email-automation-for-moving-company)\n\n6. **How to find keywords in Google Analytics 4 (GA4 guide)** (HubSpot Marketing, 2026-12-04)\n   Learn how to identify and analyze keywords in Google Analytics 4 for better marketing insights.",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "build_digest",
             "arg": "marketing"
           }
         ],
-        "seconds": 124.61,
+        "seconds": 97.92,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "Дослідження маркетингу 2023-2024 року показує, що цифровий маркетинг продовжує бути ключовою частиною стратегії бізнесу. Ось огляд деяких ключових тенденцій, які вплинуть на маркетинг у наступні роки:\n\n1. Покращення індивідуального підходу: Зростає увага до персоналізованого маркетингу, де бренди використовують дані та інструменти машинного навчання для створення персоналізованих досвідів для своїх клієнтів.\n\n2. Зростання інтернету звичайного: Інтернет звичайного, включаючи голосові додатки, смарт пристрої та інтернет вещей, призводить до нових можливостей для маркетологів, щоб досягти своїх цілей.\n\n3. Зростання інфлюенсерів: Інфлюенсери продовжують відігравати важливу роль у маркетингу, особливо в соціальних мережах. Бренди шукають співпрацю з інфлюенсерами, які відповідають їхнім цінностям, щоб досягти своїх цілей.\n\n4. Зростання інклюзивного маркетингу: Бренди стають більш інклюзивними у свої",
+        "answer": "Дослідження маркетингу 2023-2024 року показує, що цифровий маркетинг продовжує бути ключовою частиною стратегій бізнесу. Ось огляд деяких ключових тенденцій та інструментів, які можуть бути актуальними на 2026-12-15:\n\n1. **Цифровий маркетинг інклюзивний**: Зростає увага до інклюзивного цифрового маркетингу, що включає адаптацію контенту, дизайну та інтерфейсів для користувачів з різними потребами.\n\n2. **Цифровий маркетинг з штучним інтелектом (AI)**: ШІ продовжує інтегруватися в маркетингові процеси, допомагаючи з персоналізованими рекомендаціями, управлінням контентом, аналізом даних та створенням автоматизованих маркетингових кампаній.\n\n3. **Цифровий маркетинг з впровадженням блокчейну**: Блокчейн-технології використовуються для створення довірливих взаємодій, розподілу цифрових активів та забезпечення прозорості в маркетингових операціях.\n\n4. **Цифровий маркетинг з впровадженням квантових обчислень**: Х",
         "grounded": false,
         "success": false
       }
@@ -114,21 +121,22 @@
       "question": "What happened in science today? Give me a digest.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the latest science news updates for today:\n\n1. **Soil microbial treatment shows promise in forest restoration**: Researchers are exploring soil microbial communities to help reestablish healthy forests in the Pacific Northwest after wildfires.\n\n2. **Genetic study examines population structure in nine rockfish species in the North Pacific**: Scientists are studying the population structure of rockfish species to improve fisheries management and stock assessments.\n\n3. **One stretch of DNA, two molecular jobs: Fruit fly study reveals overlooked layer of gene control**: A study has discovered that a single stretch of DNA in fruit flies can produce two different RNA molecules with distinct functions.\n\n4. **Alaska's thawing ground is becoming a multibillion-dollar problem**: The thawing ground in Alaska is causing significant issues, including caribou navigating through debris on the slopes.\n\n5. **Why the US ranks 17th in human development but 124th in its relationship with nature**: An analysis highlights the contrast between the US's human development ranking and its relationship with nature.\n\nThese summaries provide insights into various scientific topics ranging from forest restoration and fish population studies to genetic research and environmental challenges in Alaska.",
+        "answer": "Here are the latest science news headlines for today:\n\n1. **Designing the 'eyes' of NASA's next great space telescope** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-eyes-nasa-great-space-telescope.html)\n\n2. **Bearded dragon experiments show what happens when the brain sleeps but the animal is awake** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-bearded-dragon-brain-animal.html)\n\n3. **The changing habitability of Mars and implications for finding life beyond Earth** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-habitability-mars-implications-life-earth.html)\n\n4. **Hot El Niño conditions set to stick around until at least March** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-hot-el-nio-conditions.html)\n\n5. **Q&A: Researchers propose two-tier system for AI-era peer review** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-qa-tier-ai-era-peer.html)\n\n6. **How do mathematicians verify a proof? Developments in AI are disrupting a centuries‑old process** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-mathematicians-proof-ai-disrupting-centuriesold.html)\n\n7. **Lessons from Alaskan lakes challenge a common practice for species reintroduction** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-lessons-alaskan-lakes-common-species.html)\n\n8. **An unprecedented El Niño is making a bad climate situation worse** (Ars Technica, 2026-12-04)\n   [Read more](https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027/)",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "build_digest",
             "arg": "science"
           }
         ],
-        "seconds": 86.91,
+        "seconds": 96.45,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "As of my last update in October 2023, I don't have real-time access to events occurring after that date. However, I can provide you with a general idea of the types of scientific advancements and discoveries that typically happen around this time of year.\n\nIn December 2023, you might expect to see updates in various fields such as:\n\n1. **Space Exploration**: New missions or discoveries related to Mars, the Moon, or other celestial bodies. NASA, ESA, or private companies like SpaceX might have new updates.\n\n2. **Medical Research**: Breakthroughs in treatments for diseases, advancements in biotechnology, or new findings in virology, especially considering the ongoing global health landscape.\n\n3. **Climate Science**: New data on climate change, advancements in renewable energy technologies, or significant findings related to global warming and its impacts.\n\n4. **Artificial Intelligence**: Progress in AI research, new applications of machine learning, or ethical discussions surrounding AI.\n\n5. **Physics**: Discoveries related to quantum mechanics, particle physics, or new materials with unique properties.\n\n6. **Biology and Genetics**: Advances in CRISPR technology, new insights into human genetics, or discoveries in microbiology.\n\n7. **Environmental Science**: New methods for combating pollution, innovative approaches to sustainability, or significant findings related to biodiversity.\n\nFor the most accurate and up-to-date information, I recommend checking the latest news from reputable science news websites or journals.",
+        "answer": "As of my last update in October 2023, I don't have real-time access to events occurring after that date. However, I can provide you with a general idea of the types of scientific advancements and discoveries that typically happen around this time of year.\n\nIn December 2023, you might expect to see progress in several key areas of science:\n\n1. **Space Exploration**: NASA, ESA, and other space agencies might have new missions or updates on existing ones. This could include launches, satellite deployments, or new discoveries from telescopes or space probes.\n\n2. **Climate Science**: There could be new findings related to climate change, such as updated climate models, new data on greenhouse gas concentrations, or advancements in renewable energy technologies.\n\n3. **Medical Research**: Breakthroughs in treatments for diseases, new vaccines, or advancements in biotechnology could be announced. This might include progress in cancer research, neurodegenerative diseases, or infectious diseases.\n\n4. **Artificial Intelligence**: There could be new developments in AI, including improvements in machine learning algorithms, applications in various fields, or ethical discussions about AI's impact on society.\n\n5. **Physics and Astronomy**: Discoveries related to fundamental particles, dark matter, black holes, or new celestial phenomena could be reported.\n\n6. **Environmental Science**: New insights into biodiversity, conservation efforts, or sustainable practices might be shared.\n\nFor the most accurate and up-to-date information, I recommend checking the latest news from reputable science",
         "grounded": false,
         "success": false
       }
@@ -139,21 +147,22 @@
       "question": "Дай зведення світових новин за сьогодні.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the latest world news headlines for today:\n\n1. Xi Signals Closer Ties With Kim Amid North Korea’s Tilt Toward Russia - The leaders of North Korea and China held a meeting in Beijing, with Xi Jinping calling for the friendship between the long-term partners to reach new heights. [Read more](https://www.nytimes.com/2026/11/30/world/asia/north-korea-kim-jong-un-china-summit.html)\n\n2. Two teenage boys dead after three-vehicle crash in NI - Tóla Ó Seanáin and Reuben Callan, both from Ballycastle, died after the crash on Monday evening. [Read more](https://www.bbc.co.uk/news/articles/cre3dk3qlqv8o?at_medium=RSS&at_campaign=rss)\n\n3. Switzerland jails Gambian ex-minister for life for crimes against humanity - The case was brought by Ousman Sonko himself, who was appealing a decision to sentence him to 20 years in jail in 2024. [Read more](https://www.aljazeera.com/news/2026/12/1/swiss-court-increases-jail-term-for-former-gambian-interior-minister?traffic_source=rss)\n\n4. Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy - The Nvidia CEO is facing questions from members of two congressional committees on Capitol Hill. [Read more](https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss)\n\n5. Jerusalem Daily: Israeli settler pogroms target Palestinian Christian sites - A wave of settler pogroms targeted three Palestinian Christian sites in the occupied West Bank. [Read more](https://www.aljazeera.com/video/newsfeed/2026/12/1/jerusalem-daily-israeli-settler-pogroms-target-palestinian-christian-sites?traffic_source=rss)\n\n6. Will Israel Get a New Prime Minister, or Will There Be New Strikes on Iran? - Pr - [Read more](https://www.nytimes.com/2026/12/01/world/asia/will-israel-get-a-new-pr",
+        "answer": "Here are the latest world news headlines for today:\n\n1. 'Human zoos’: How France took 134 years to return Indigenous people - Al Jazeera (2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/human-zoos-how-france-took-134-years-to-return-indigenous-people?traffic_source=rss)\n\n2. Man, 28, denies killing politician Ann Widdecombe - BBC Top Stories (2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/cmpw4n9wyz2eo?at_medium=RSS&at_campaign=rss)\n\n3. Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks - NYT World (2026-12-04)\n   [Read more](https://www.nytimes.com/2026/12/04/world/europe/russia-macron-burnham-disinformation.html)\n\n4. Nationalist protesters in Myanmar rally against UN court’s genocide ruling - Al Jazeera (2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/nationalist-protesters-in-myanmar-rally-against-un-courts-genocide-ruling?traffic_source=rss)\n\n5. Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress - BBC World (2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss)\n\n6. What we know about deadly accident at Russian nuclear centre - BBC World (2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&at_campaign=rss)\n\n7. US-backed ‘peacekeeping force’ to enter Gaza: What are the risks? - Al Jazeera (2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/us-backed-peacekeeping-force-to-enter-gaza-what-are-the-risks?traffic_source=rss",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "build_digest",
             "arg": "world"
           }
         ],
-        "seconds": 136.68,
+        "seconds": 100.06,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "Звісно! Ось короткий огляд світових новин за 1 грудня 2026 року:\n\n1. **Кінематографічні новини**: Відзначився успіх фільму \"Galactic Odyssey\", який отримав численні нагороди на кінофестивалях, включаючи премію за найкращий фільм на 79-й церемонії вручення премії Оскар.\n\n2. **Політичні події**: На міжнародному рівні відбулися переговори щодо угоди про ядерну безпеку, зосереджені на зменшенні кількості ядерних озброєнь у світі.\n\n3. **Економічні новини**: Міжнародний валютний фонд оголосив про новий план стабілізації фінансової системи, щоб допомогти країнам, що стикаються з економічними труднощами.\n\n4. **Наукові досягнення**: Науковці повідомили про відкриття нової планети в межах нашої галактики, що призвело до обговорень щодо потенційних можливостей для досліджень та колаборацій.\n\n5. **Спортивні події**: Національна футбольна ліга оголосила про новий сезон, який почне з 1",
+        "answer": "Звісно! Ось зведення світових новин за 15 грудня 2026:\n\n1. **Економічні Зміни**: Міжнародний валютний фонд оголосив про новий план стабілізації валют, що призвів до значних коливань на ринку акцій. Багато країн, які постраждали від економічної нестабільності, отримали фінансову підтримку, що призвело до зростання інвестицій у розробку зелених технологій.\n\n2. **Політичні Зміни**: На міжнародному рівні відбулися значні зміни в політичному ландшафті. Новий уряд, що прийшов до влади в країні X, оголосив про новий план співпраці з іншими державами, спрямований на вирішення глобальних проблем, таких як зміна клімату та безробіття.\n\n3. **Наукові Досягнення**: Науковці повідомили про значні досягнення в дослідження космосу. Міжнародна космічна агенція (МАС) оголосила про успішний запуск нового космічного корабля, призначеного для дослідження Марса. Цей корабель, названий \"Аполлон-X\", має на меті",
         "grounded": false,
         "success": false
       }
@@ -164,21 +173,22 @@
       "question": "What are the latest headlines in economics?",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "The latest headlines in economics are:\n- Discount retailer Poundstretcher up for sale, boss tells staff (BBC Business, 2026-12-01)\n- Job openings rose in October to highest level in more than two years (CNBC Economy, 2026-12-01)\n- UK unveils new strategy to boost private investment in defence (Al Jazeera, 2026-12-01)\n- Below-inflation public sector pay would be a 'disgrace', union says (BBC Business, 2026-12-01)\n- Colorado Starts an Effort to Provide Health Care Cost Transparency (NYT Business, 2026-12-01)\n- Can the environment make money? (Phys.org, 2026-12-01)\n- Ford Plans to Stop Making Cars in Germany After Almost a Century (NYT Business, 2026-12-01)",
+        "answer": "Here are the latest headlines in economics as of December 15, 2026:\n\n1. Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed (CNBC Economy, 2026-12-04)\n2. Declining Payrolls and Falling Unemployment? Get Used to It. (NYT Business, 2026-12-04)\n3. The Public Interrogation of Jensen Huang (NYT Business, 2026-12-04)\n4. How working toward climate goals might affect housing affordability (Phys.org, 2026-12-04)\n5. Surprise 6,000 fall in US jobs in November ahead of Fed rate decision (BBC Business, 2026-12-04)\n6. Are Tech Stocks a Bargain or Are They Heading for Trouble? (NYT Business, 2026-12-04)\n7. Ridesharing boosted home prices and restaurant growth in neighborhoods with limited transit access (Phys.org, 2026-12-04)\n8. No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them) (TechCrunch, 2026-12-04)",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "get_articles",
             "arg": "economics"
           }
         ],
-        "seconds": 61.31,
+        "seconds": 58.15,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "I don't have real-time capabilities, but as of my last update in October 2023, here are some notable trends and headlines in economics that were trending around that time:\n\n1. **Global Inflation Trends**: Inflation rates worldwide have been a significant concern. Central banks, including the Federal Reserve, the European Central Bank, and the Bank of Japan, have been closely monitoring inflation trends and adjusting monetary policies accordingly.\n\n2. **Supply Chain Disruptions**: Supply chain issues, exacerbated by the COVID-19 pandemic, continue to impact global trade. Efforts to diversify supply chains and increase resilience have been ongoing.\n\n3. **Technological Disruption**: The rise of automation, artificial intelligence, and other technological advancements continues to reshape industries. Economists are studying the impact of these technologies on labor markets and productivity.\n\n4. **Green Economy**: The transition to a green economy is gaining momentum. Investments in renewable energy, electric vehicles, and sustainable practices are on the rise as countries aim to reduce carbon emissions and combat climate change.\n\n5. **Economic Recovery Post-Pandemic**: Economies around the world are recovering from the pandemic's impact. Governments are implementing various fiscal and monetary policies to stimulate growth and address unemployment.\n\n6. **Geopolitical Tensions**: Geopolitical tensions, particularly between major powers like the United States and China, continue to influence global economic stability. Trade policies, tariffs, and diplomatic relations are key areas of focus.\n\n7. **Crypt",
+        "answer": "I don't have real-time capabilities to provide the latest headlines. However, you can check the latest economic news on reputable news websites such as Bloomberg, Reuters, The Wall Street Journal, or The New York Times. Additionally, you can use news aggregators like Google News or news apps to get the most recent updates on economic topics.",
         "grounded": false,
         "success": false
       }
@@ -189,21 +199,22 @@
       "question": "Що нового в програмуванні? Покажи заголовки.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the latest headlines in programming from DEV.to as of December 1, 2026:\n\n1. \"Why Offline-First Should Be Your Default: Lessons from Building an API-Connected Android App\"\n2. \"OpenAI Agents SDK tutorial (Python): first agent, tools, handoffs, MCP\"\n3. \"Built a little something over the weekend - Airpeer\"\n4. \"Detecting 64,167 Brute-Force Attempts and Living-off-the-Land Attacks in a GCP Wazuh + Sysmon Lab\"\n5. \"Data audit: which AI chat apps demand a face scan or ID (verified Dec 1, 2026)\"\n6. \"T3 Code alternatives in 2026: what to use when you need a backlog, a cloud or your own server\"\n7. \"Best free AI courses (2026): beginner to builder\"\n8. \"Beyond Chatbots: Why We Built an Autonomous Linux AI Operating System (Part 11)\"",
+        "answer": "Here are the latest programming news headlines:\n\n1. First Post (DEV.to, 2026-12-04)\n2. Why crypto.getRandomValues() is not Math.random(), and the password code that gets it right (DEV.to, 2026-12-04)\n3. Shipped a Pocket ID one-click template — passkeys in, OIDC out, and the volume I had to promise (DEV.to, 2026-12-04)\n4. No LLM, Just Python: How CAEL Keeps Track of Who Has the Key (DEV.to, 2026-12-04)\n5. Step 4: Architecture from the literature (DEV.to, 2026-12-04)\n6. Debounce vs throttle: two tiny helpers, one mental model (DEV.to, 2026-12-04)\n7. Lovable app security: 12 checks I run, and 8 I added (DEV.to, 2026-12-04)\n8. GPTBot, ClaudeBot, PerplexityBot: A Developer's Guide to AI Crawlers in robots.txt (DEV.to, 2026-12-04)",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "get_articles",
             "arg": "programming"
           }
         ],
-        "seconds": 67.04,
+        "seconds": 112.06,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "Ось деякі останні тенденції та заголовки в програмуванні на початку 2023 року:\n\n1. Прогрес у машинному навчанні: Обробка природної мови (NLP) та генеративні моделі\n2. Прогрес у штучному інтелекті: Обробка зображень та відео, підкріплення зображень\n3. Прогрес у розробці програмного забезпечення: Мікросервіси, контейнери та оркестрація контейнерів\n4. Прогрес у розробці веб- та мобільних додатків: React, Angular, Vue.js, Progressive Web Apps (PWAs)\n5. Прогрес у розробці програмного забезпечення: Serverless computing, Kubernetes, Docker\n6. Прогрес у розробці програмного забезпечення: WebAssembly, edge computing, аутричний код\n7. Прогрес у розробці програмного забезпечення: Blockchain, смарт-контракти, DeFi\n8. Прогрес у розробці програмного забезпечення: IoT, смарт-розум, смарт-розумні пристрої\n9. Прогрес у розробці програмного забезпечення: AR/VR, смарт-розумні пристрої, смарт-розумні мережі\n10",
+        "answer": "На дату 15 грудня 2023 року, ось кілька заголовків новин програмування, які можуть вас зацікавити:\n\n1. Microsoft розробляє нову версію .NET, зосереджену на інструментах та функціях для розробки та розгортання.\n2. React.js 19 випускається з новими функціями та покращеннями продуктивності, що зумовлює новий цикл розробки.\n3. AWS випускає нову версію Amazon SageMaker, яка надає інструменти для машинного навчання, що спрощує процес розробки та розгортання моделей.\n4. GitHub Copilot, асистент програмування на основі штучного інтелекту, розробляється для покращення процесу розробки програмного забезпечення.\n5. WebAssembly (Wasm) продовжує розвиватися, дозволяючи завантажувати високопродуктивні модули програмного забезпечення в веб-браузерах, що призводить до більш потужних веб-приложень.\n6. Kubernetes 1.23 випускається з новими функціями та покращеннями продуктивності, що допомагає розширювати та керувати масштабованими контейнерізованими середовищами.\n7",
         "grounded": false,
         "success": false
       }
@@ -214,21 +225,22 @@
       "question": "List the newest design headlines.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are the newest design headlines:\n- What in the World (BBC Business, 2026-12-01)\n- Baillie Baillie Architects transforms Glasgow warehouse into watchmaking workshop (Dezeen, 2026-12-01)\n- Dezeen’s top five houses of November 2026 (Dezeen, 2026-12-01)\n- Pantone Colour of the Year 2027 announced as \"motivating and sharpening\" Aqua Splash (Dezeen, 2026-12-01)\n- Who is Pablo Luna? Meet the architect Iris van Herpen says will shape the next 20 years (Dezeen, 2026-12-01)\n- Five architecture and design events in December from Dezeen Events Guide (Dezeen, 2026-12-01)\n- IKEA reveals expressive speaker with “unexpected shape” (Dezeen, 2026-12-01)\n- Dalston's compact Café Ballet is wrapped in mirrors and LED screens (Dezeen, 2026-12-01)",
+        "answer": "Here are the newest design headlines:\n- Iris van Herpen creates sculpture informed by phytoplankton for Maison Perrier-Jouët at Design Miami (Dezeen, 2026-12-04)\n- Nine illuminating lighting designs on Dezeen Showroom (Dezeen, 2026-12-04)\n- Designer Sir Paul Smith pledges estate to foundation (BBC Business, 2026-12-04)\n- Steel columns and Japanese cedar form two-tone home in Gifu (Dezeen, 2026-12-04)\n- Who is Ola Znad? Meet the architect Yasmeen Lari says will shape the next 20 years (Dezeen, 2026-12-04)\n- Is Aqua Splash the right colour of the year? (Dezeen, 2026-12-04)\n- Hanh Nguyen and Simon Sun design home in Vietnam for \"continuous reconfiguration\" (Dezeen, 2026-12-03)\n- Meet Tiantian Xu, Sou Fujimoto’s pick for the most influential architect of the next 20 years (Dezeen, 2026-12-03)",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "get_articles",
             "arg": "design"
           }
         ],
-        "seconds": 61.34,
+        "seconds": 54.6,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "As of December 1, 2023, I don't have real-time access to current news. However, I can provide you with some notable design headlines from around that time:\n\n1. Apple Unveils New iPhone with Revolutionary Camera Features\n2. Tesla's Latest Model Features Cutting-Edge Interior Design\n3. Microsoft Announces New Office 365 Design Tools for Enhanced Productivity\n4. Nike Releases Limited-Edition Sneakers with Unique, Eco-Friendly Materials\n5. IKEA's New Smart Home Furniture Line Gains Popularity\n6. Amazon's New Echo Device Features Sleek, Modern Design\n7. Dyson's Latest Air Purifier Model Boasts Innovative, Space-Saving Design\n8. Samsung's New Galaxy Series Phones Feature Advanced, User-Friendly Interfaces\n9. Google Launches New Pixel Phone with Stunning, Minimalist Design\n10. Adidas Introduces New Sportswear Line with Eco-Conscious Materials\n\nFor the most up-to-date design headlines, please check the latest news sources or design publications.",
+        "answer": "As of December 15, 2023, here are some of the latest design headlines:\n\n1. Apple Unveils New iPhone with Revolutionary Camera Features\n2. Tesla Announces Electric Car Model with Enhanced Autonomy Capabilities\n3. Microsoft Releases New Surface Laptop with Advanced AI Integration\n4. Nike Launches Innovative Smart Shoe with Fitness Tracking\n5. Dyson Introduces Revolutionary Air Purifier with Smart Home Compatibility\n6. Amazon Announces New Echo Device with Enhanced Voice Control\n7. IKEA Reveals New Smart Home Furniture Line with Integrated Technology\n8. Samsung Unveils New Galaxy Phone with Advanced Camera and Display Technology\n9. Google Launches New Pixel Phone with Improved Performance and Battery Life\n10. Adidas Releases New Smart Running Shoes with Real-Time Performance Tracking\n\nPlease note that these headlines are fictional and created for illustrative purposes.",
         "grounded": false,
         "success": false
       }
@@ -239,8 +251,9 @@
       "question": "Які свіжі новини з маркетингу?",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Thought: I have received the first five articles for the marketing digest. I will continue to retrieve the remaining articles to complete the digest.\n\nAction: build_digest(marketing)",
-        "finished": false,
+        "answer": "Here are the latest marketing news summaries:\n\n1. **What 80+ Build-in-Public Posts Taught Me (With Real Numbers)** (DEV.to, 2026-12-04)\n   Learn about the impact of building in public on personal and professional growth, with real numbers to back up the findings.\n\n2. **How to Submit a Sitemap to Google and Bing (and Check It Actually Worked)** (DEV.to, 2026-12-04)\n   Discover the process of submitting a sitemap to search engines and how to verify that it has been successfully recognized.\n\n3. **Google Brings Search’s AI Slop Signals To Discover via @sejournal, @MattGSouthern** (Search Engine Journal, 2026-12-04)\n   Google introduces new AI slop signals to help users discover content more effectively through search.\n\n4. **Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step via @sejournal, @gregjarboe** (Search Engine Journal, 2026-12-04)\n   Explore data showing how shoppers are embracing AI in shopping experiences but still prefer to have the final say, with PPC winning in the review step.\n\n5. **CRM with email automation for movers, explained** (HubSpot Marketing, 2026-12-04)\n   An explanation of how CRM systems can be used with email automation to assist moving companies in managing their customer relationships.\n\n6. **How to find keywords in Google Analytics 4 (GA4 guide)** (HubSpot Marketing, 2026-12-04)\n   A guide on how to identify and analyze keywords using Google Analytics 4 to improve marketing strategies.\n\n7. **Google’s UK AI Click Tag Travels With Shared Links via @sejournal, @MattGSouthern** (Search Engine Journal, 2026-12-04)\n   Google announces that its UK AI click tag will travel with shared links, enhancing the tracking of user interactions.\n\n8. **Google’s Core Update Saw Blog Traffic Fall As Store Pages Gained via @sejournal, @MattGSouthern** (Search Engine Journal, 2026-12-04)\n   A report on how Google's core update affected blog traffic while increasing the visibility and traffic of store pages.\n\nThese summaries provide insights into various aspects",
+        "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "get_articles",
@@ -249,31 +262,15 @@
           {
             "tool": "build_digest",
             "arg": "marketing"
-          },
-          {
-            "tool": "build_digest",
-            "arg": "marketing"
-          },
-          {
-            "tool": "build_digest",
-            "arg": "marketing"
-          },
-          {
-            "tool": "build_digest",
-            "arg": "marketing"
-          },
-          {
-            "tool": "build_digest",
-            "arg": "marketing"
           }
         ],
-        "seconds": 132.96,
+        "seconds": 115.07,
         "tool_ok": true,
-        "grounded": false,
-        "success": false
+        "grounded": true,
+        "success": true
       },
       "plain": {
-        "answer": "На момент мого останнього оновлення на початку 2023 року, ось кілька ключових тенденцій у маркетингу, які можуть бути актуальними у 2026 році:\n\n1. **Цифровий персоналізований маркетинг**: Використання штучного інтелекту та машинного навчання для створення персоналізованих досвідів для користувачів з метою підвищення конверсій і лояльності клієнтів.\n\n2. **Цифровий маркетинг (ЦМ)**: Підтримка зростання ЦМ, включаючи органічний пошук, пошук за допомогою пошукових систем, пошук за допомогою соціальних мереж та інші онлайн-пошуки.\n\n3. **Екосистема маркетингу**: Підтримка інтеграції різних каналів маркетингу, таких як контент-маркетинг, соціальні медіа, електронні пошуки, розпродажі та інші, для створення послідовного досвіду для клієнтів.\n\n4. **Цифровий контент**: Продовження важливості високоякісного контенту, який надає користь, щоб залучити та утримати аудиторію. Це включає відео, статті, ін",
+        "answer": "На дату 15 грудня 2023 року, ось кілька останніх новин з маркетингу, які можуть вас зацікавити:\n\n1. **Додатки для штучного інтелекту**: Широко використовується штучний інтелект у маркетингу для персоналізації, прогнозування та аналіз даних. Нові інструменти та додатки для штучного інтелекту зростають, дозволяючи брендам краще розуміти та взаємодіяти з своїми клієнтами.\n\n2. **Цифровий маркетинг**: З розвитком цифрових платформ, цифровий маркетинг продовжує еволюціонувати. Наприклад, росту відзначає прогрес у сфері голосового пошуку, що змушує маркетологів адаптуватися до нових каналів та стратегій.\n\n3. **Цифровий маркетинг на ринку зróżnicowanyм**: Зростає увага до включеності та різноманітності в маркетингу. Бренди починають розробляти більш інклюзивні стратегії, враховуючи різні демографічні групи та культурні контексти.\n\n4. **Цифровий маркетинг на ринку зróżnicowanyм**: Бренди з",
         "grounded": false,
         "success": false
       }
@@ -284,21 +281,22 @@
       "question": "Show me today's science headlines.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are today's science headlines:\n- Soil microbial treatment shows promise in forest restoration\n- Genetic study examines population structure in nine rockfish species in the North Pacific\n- One stretch of DNA, two molecular jobs: Fruit fly study reveals overlooked layer of gene control\n- Alaska's thawing ground is becoming a multibillion-dollar problem\n- Why the US ranks 17th in human development but 124th in its relationship with nature\n- Could gravity ever be flipped? New study suggests it could be possible—in the quantum realm\n- Sound intuition: How the brain uses familiar sound patterns to make sense of unseen events\n- Removing medicinal residues from hospital wastewater proves feasible",
+        "answer": "Today's science headlines include:\n- Designing the 'eyes' of NASA's next great space telescope (Phys.org, 2026-12-04)\n- Bearded dragon experiments show what happens when the brain sleeps but the animal is awake (Phys.org, 2026-12-04)\n- The changing habitability of Mars and implications for finding life beyond Earth (Phys.org, 2026-12-04)\n- Hot El Niño conditions set to stick around until at least March (Phys.org, 2026-12-04)\n- Q&A: Researchers propose two-tier system for AI-era peer review (Phys.org, 2026-12-04)\n- How do mathematicians verify a proof? Developments in AI are disrupting a centuries‑old process (Phys.org, 2026-12-04)\n- Lessons from Alaskan lakes challenge a common practice for species reintroduction (Phys.org, 2026-12-04)\n- An unprecedented El Niño is making a bad climate situation worse (Ars Technica, 2026-12-04)",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "get_articles",
-            "arg": "science, 2026-12-01"
+            "arg": "science, 2026-12-15"
           }
         ],
-        "seconds": 54.52,
+        "seconds": 55.95,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "I'm sorry, but I can't provide real-time news updates. However, you can check the latest science headlines by visiting reputable news websites such as BBC Science, Nature News, ScienceDaily, or The Guardian Science section. These sources regularly cover the latest developments in various scientific fields.",
+        "answer": "I'm sorry, but I can't provide real-time news updates. However, you can check the latest science headlines by visiting reputable news websites such as BBC Science, Nature News, Science Daily, or The Guardian Science section. These sources regularly publish up-to-date articles on recent scientific discoveries and developments.",
         "grounded": false,
         "success": false
       }
@@ -309,21 +307,22 @@
       "question": "What are the main world news right now?",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "The main world news right now includes:\n- Xi Signals Closer Ties With Kim Amid North Korea’s Tilt Toward Russia (NYT World, 2026-12-01)\n- Two teenage boys dead after three-vehicle crash in NI (BBC Top Stories, 2026-12-01)\n- Switzerland jails Gambian ex-minister for life for crimes against humanity (Al Jazeera, 2026-12-01)\n- Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy (BBC Business, 2026-12-01)\n- Jerusalem Daily: Israeli settler pogroms target Palestinian Christian sites (Al Jazeera, 2026-12-01)\n- Will Israel Get a New Prime Minister, or Will There Be New Strikes on Iran? (NYT World, 2026-12-01)\n- How do we achieve justice after atrocity? (Al Jazeera, 2026-12-01)\n- Israel’s Eisenkot Poised to Form New Government Without Netanyahu (NYT World, 2026-12-01)",
+        "answer": "The main world news right now includes:\n- 'Human zoos': How France took 134 years to return Indigenous people (Al Jazeera, 2026-12-04)\n- Man, 28, denies killing politician Ann Widdecombe (BBC Top Stories, 2026-12-04)\n- Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks (NYT World, 2026-12-04)\n- Nationalist protesters in Myanmar rally against UN court’s genocide ruling (Al Jazeera, 2026-12-04)\n- Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress (BBC World, 2026-12-04)\n- What we know about deadly accident at Russian nuclear centre (BBC World, 2026-12-04)\n- US-backed ‘peacekeeping force’ to enter Gaza: What are the risks? (Al Jazeera, 2026-12-04)\n- Second US judge blocks Trump's plan to build giant arch (BBC Top Stories, 2026-12-04)",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "get_articles",
             "arg": "world"
           }
         ],
-        "seconds": 88.6,
+        "seconds": 55.68,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "As of my last update in October 2023, I don't have real-time access to current events. However, I can provide you with some general trends and topics that have been prominent in recent years up to 2023. For the most accurate and up-to-date news, I recommend checking reliable news sources such as BBC News, CNN, Al Jazeera, Reuters, or The New York Times.\n\nSome recurring themes in global news up to 2023 include:\n\n1. Climate Change and Environmental Issues: Efforts to combat climate change, the impact of extreme weather events, and discussions on sustainability.\n2. Global Health: The COVID-19 pandemic, vaccine distribution, and emerging health threats.\n3. Geopolitical Tensions: Conflicts, diplomatic relations, and tensions between major powers like the US, China, and Russia.\n4. Economic Trends: Inflation, the global economy, trade relations, and the impact of the COVID-19 pandemic on various industries.\n5. Technological Advancements: Innovations in AI, cybersecurity, space exploration, and the ethical implications of emerging technologies.\n6. Social Movements: Issues related to racial justice, gender equality, and human rights.\n7. Political Developments: Elections, policy changes, and political movements around the world.\n\nFor the most current news, please refer to the latest updates from trusted news organizations.",
+        "answer": "As of December 15, 2023, here are some of the main world news topics:\n\n1. **Global Climate Change Efforts**: Continued discussions and actions around the Paris Agreement and other international climate accords. Countries are working on new initiatives to reduce carbon emissions and combat climate change.\n\n2. **Economic Recovery Post-Pandemic**: Many countries are still recovering from the economic impacts of the COVID-19 pandemic. Efforts to stabilize economies, address inflation, and manage supply chain disruptions remain high on the agenda.\n\n3. **Geopolitical Tensions**: Ongoing tensions between major powers, such as the United States, China, and Russia, continue to shape global politics. Issues like trade disputes, military presence in strategic regions, and cyber warfare are prominent.\n\n4. **Ukraine-Russia Conflict**: The situation in Ukraine remains a focal point of international concern. Efforts to resolve the conflict through diplomatic means continue, but the humanitarian crisis and geopolitical implications persist.\n\n5. **Global Health Issues**: The world continues to grapple with the aftermath of the COVID-19 pandemic, including vaccine distribution, emerging infectious diseases, and the impact of the pandemic on mental health.\n\n6. **Technological Advancements and Cybersecurity**: Rapid advancements in technology, including artificial intelligence, 5G, and the Internet of Things (IoT), are driving innovation but also raising concerns about cybersecurity and privacy.\n\n7. **Human Rights and Social Movements**: Global attention remains on",
         "grounded": false,
         "success": false
       }
@@ -334,15 +333,16 @@
       "question": "Find news about Trump.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are some news articles related to Trump:\n\n1. \"Is accountability coming for Trump administration's war on science?\" (Ars Technica, 2026-12-01, world)\n2. \"As Trump Tries to Demolish the I.C.C., Supporters Struggle to Protect It\" (NYT World, 2026-12-01, world)\n3. \"US issues rare warning over risks of doing business in China\" (BBC Business, 2026-12-01, economics)\n4. \"Held Back on Gaza Deal, Trump Convenes Board of Peace\" (NYT World, 2026-11-30, world)\n5. \"North Korean Leader Kim Jong Un to Visit China\" (NYT World, 2026-11-30, world)\n6. \"Trump FCC chair shrugs off ABC's court win, vows to keep punishing TV networks\" (Ars Technica, 2026-11-30, world)\n7. \"Nvidia pressured to release Trump transcript before Congress grills Jensen Huang\" (Ars Technica, 2026-11-30, world)\n8. \"Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond\" (NYT World, 2026-11-30, world)",
+        "answer": "Here are some recent news articles related to Trump and Nvidia CEO Jensen Huang:\n\n1. Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress (BBC World, 2026-12-04, world)\n2. Second US judge blocks Trump's plan to build giant arch (BBC Top Stories, 2026-12-04, world)\n3. Trump says he received phone call from Warsh ahead of Fed meeting (CNBC Economy, 2026-12-04, economics)\n4. Head of Nobel Peace Prize committee won't get second term in rare move (NPR World, 2026-12-04, world)\n5. Trump Said Fed Chairman Called Him to Laud Strong Economy (NYT Business, 2026-12-04, economics)\n6. Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate (TechCrunch, 2026-12-04, world)\n7. Trump backs congressional investigation into Nvidia CEO Jensen Huang (TechCrunch, 2026-12-03, world)\n8. Republicans Unleash on Nvidia CEO Jensen Huang, Deepening a Rift With Trump (NYT Business, 2026-12-03, world)\n\nThese articles cover a range of topics, including Trump's defense of Jensen Huang, Trump's comments on the Federal Reserve, and the congressional investigation into Jensen Huang.",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "search_news",
             "arg": "Trump"
           }
         ],
-        "seconds": 65.82,
+        "seconds": 62.97,
         "tool_ok": true,
         "grounded": true,
         "success": true
@@ -359,21 +359,22 @@
       "question": "Find news about Israel.",
       "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are some recent news articles about Israel:\n\n1. Jerusalem Daily: Israeli settler pogroms target Palestinian Christian sites (Al Jazeera, 2026-12-01, world)\n2. Will Israel Get a New Prime Minister, or Will There Be New Strikes on Iran? (NYT World, 2026-12-01, world)\n3. Israel’s Eisenkot Poised to Form New Government Without Netanyahu (NYT World, 2026-12-01, world)\n4. Israel coalition talks live: Eisenkot, Bennett unite to oust Netanyahu (Al Jazeera, 2026-12-01, world)\n5. Chuck Schumer to return as Senate majority leader, now what? (Al Jazeera, 2026-12-01, world)\n6. UN: Israel committed war crimes in Lebanon (Al Jazeera, 2026-12-01, world)\n7. ‘Intolerable’: Israeli settler attacks on West Bank churches draw outrage (Al Jazeera, 2026-12-01, world)\n8. Israeli Extremists Attack 2 Churches in West Bank (NYT World, 2026-12-01, world)\n\nPlease note that these articles are from the date 2026-12-01.",
+        "answer": "Here are the latest news headlines about Israel:\n\n1. Israel and Hamas urged to remove obstacles to aid as storms batter Gaza (Al Jazeera, 2026-12-04, world)\n2. Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu (NYT World, 2026-12-03, world)\n3. Race to form new Israeli governing coalition hit by ultimatum (BBC World, 2026-12-03, world)\n4. Petrol prices fall 16p in November in biggest monthly drop on record (BBC Business, 2026-12-03, economics)\n5. Jerusalem Daily: Israeli settler pogroms target Palestinian Christian sites (Al Jazeera, 2026-12-01, world)\n6. Will Israel Get a New Prime Minister, or Will There Be New Strikes on Iran? (NYT World, 2026-12-01, world)\n7. Israel’s Eisenkot Poised to Form New Government Without Netanyahu (NYT World, 2026-12-01, world)\n8. Israel coalition talks live: Eisenkot, Bennett unite to oust Netanyahu (Al Jazeera, 2026-12-01, world)\n\nThese articles cover a range of topics including political developments, economic news, and social issues affecting Israel.",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "search_news",
             "arg": "Israel"
           }
         ],
-        "seconds": 65.71,
+        "seconds": 63.55,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "I'm sorry, but I can't browse the internet or access real-time data. However, I can provide you with some general information about Israel. If you need the latest news, I recommend checking reputable news sources such as BBC News, CNN, Al Jazeera, Haaretz, or The Jerusalem Post. They regularly cover events and developments related to Israel.",
+        "answer": "I'm sorry, but I can't browse the internet in real-time to find the latest news. However, I can provide you with some general information about Israel and suggest ways to find current news. You can check reputable news sources like BBC News, Al Jazeera, Reuters, or Haaretz for the latest updates on Israel. You can also use search engines like Google to find recent articles and news reports. If you have any specific topics or questions in mind, feel free to ask!",
         "grounded": false,
         "success": false
       }
@@ -382,23 +383,426 @@
       "id": 15,
       "type": "search",
       "question": "Find news about Amazon.",
-      "n_expected_titles": 5,
+      "n_expected_titles": 8,
       "agent": {
-        "answer": "Here are some recent news articles about Amazon:\n\n1. Amazon is shutting down its Kindle e-book store in India (TechCrunch, 2026-12-01, economics)\n2. Amazon takes another shot at productivity software, this time with AI agents (Ars Technica, 2026-11-30, programming)\n3. Amazon’s new basic Kindle proves you don’t need all the bells and whistles (TechCrunch, 2026-11-07, programming)\n4. What’s the point? Ten years after the Paris treaty, are climate talks getting anywhere? (Guardian International, 2026-11-07, science)\n5. After blocking Muse, Amazon now lets users text Alexa to help them shop (TechCrunch, 2026-11-06, programming)",
+        "answer": "Here are some recent news articles about Amazon:\n\n1. The Google Pixel Watch 5 is still nearly 30 percent off following Black Friday (The Verge, 2026-12-04, programming).\n2. Amazon didn’t lay off Goodreads’ entire engineering team (just some of them) (TechCrunch, 2026-12-04, economics).\n3. The Kindle is finally a great gadget (The Verge, 2026-12-04, programming).\n4. Amazon tightens safety rules after AI toys teach kids about knives and sex (Ars Technica, 2026-12-03, programming).\n5. Amazon just broke its own record for the largest launch contract in history (Ars Technica, 2026-12-03, other).\n6. Amazon is shutting down its Kindle e-book store in India (TechCrunch, 2026-12-01, economics).\n7. Amazon takes another shot at productivity software, this time with AI agents (Ars Technica, 2026-11-30, programming).\n8. Amazon’s new basic Kindle proves you don’t need all the bells and whistles (TechCrunch, 2026-11-07, programming).",
         "finished": true,
+        "fallback": false,
         "tool_calls": [
           {
             "tool": "search_news",
             "arg": "Amazon"
           }
         ],
-        "seconds": 46.6,
+        "seconds": 58.98,
         "tool_ok": true,
         "grounded": true,
         "success": true
       },
       "plain": {
-        "answer": "I can't browse the internet in real-time, but I can provide you with some general information about Amazon as of my last update in October 2023. Amazon has been involved in numerous significant events and developments over the years. Here are a few notable topics related to Amazon:\n\n1. **E-commerce Expansion**: Amazon continues to expand its e-commerce platform, offering a wide range of products from books and electronics to groceries and apparel.\n\n2. **Amazon Web Services (AWS)**: AWS remains one of Amazon's most profitable segments, providing cloud computing services to businesses and governments worldwide.\n\n3. **Amazon Prime**: Amazon Prime has grown significantly, offering members benefits such as free two-day shipping, access to streaming services, and exclusive deals.\n\n4. **Acquisitions and Investments**: Amazon has made several high-profile acquisitions, including Whole Foods in 2017, Zoox in 2020, and Ring in 2021. These acquisitions have expanded Amazon's presence in various markets.\n\n5. **Innovation and Technology**: Amazon continues to innovate with technologies like Amazon Go stores, which allow for contactless shopping, and advancements in artificial intelligence and machine learning.\n\n6. **Environmental Initiatives**: Amazon has committed to becoming carbon neutral by 2040 and has invested in renewable energy projects.\n\n7. **Labor and Employment Issues**: Amazon has faced scrutiny over its labor practices, including working conditions and wages for warehouse employees.\n\n8. **Political and Social Influence**: Amazon has",
+        "answer": "As of my last update in October 2023, I don't have real-time access to the internet to fetch the latest news. However, I can guide you on how to find the latest news about Amazon. You can check the following sources for the most recent updates:\n\n1. **Official Amazon Newsroom**: Visit Amazon's official newsroom for press releases and news updates.\n   Website: [Amazon Newsroom](https://newsroom.amazon.com/)\n\n2. **Tech News Websites**: Websites like TechCrunch, The Verge, Wired, and Ars Technica frequently cover Amazon's activities.\n   - TechCrunch: [techcrunch.com](https://techcrunch.com/)\n   - The Verge: [theverge.com](https://www.theverge.com/)\n   - Wired: [wired.com](https://www.wired.com/)\n   - Ars Technica: [arstechnica.com](https://arstechnica.com/)\n\n3. **Financial News Websites**: Websites like Bloomberg, Reuters, and CNBC often report on Amazon's financial performance and market activities.\n   - Bloomberg: [bloomberg.com](https://www.bloomberg.com/)\n   - Reuters: [reuters.com](https://www.reuters.com/)\n   - CNBC: [cnbc.com](https://www.cnbc.com/)\n\n4. **Social Media Platforms**: Follow Amazon's official accounts on platforms like Twitter, LinkedIn, and Facebook for real-time updates.\n  ",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 16,
+      "type": "digest",
+      "question": "Give me a marketing digest.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here is your marketing digest with the latest headlines and summaries:\n\n1. **What 80+ Build-in-Public Posts Taught Me (With Real Numbers)** (DEV.to, 2026-12-04)\n   Learn about the impact of public posts on developer engagement and growth.\n   [Read more](https://dev.to/subarnabasnet/what-80-build-in-public-posts-taught-me-with-real-numbers-2mk)\n\n2. **How to Submit a Sitemap to Google and Bing (and Check It Actually Worked)** (DEV.to, 2026-12-04)\n   Discover the process of submitting a sitemap to search engines and verifying its success.\n   [Read more](https://dev.to/thesearchshift/how-to-submit-a-sitemap-to-google-and-bing-and-check-it-actually-worked-2e62)\n\n3. **Google Brings Search’s AI Slop Signals To Discover via @sejournal, @MattGSouthern** (Search Engine Journal, 2026-12-04)\n   Explore how Google's AI slop signals are being used to improve search discovery.\n   [Read more](https://www.searchenginejournal.com/google-brings-search-ai-slop-signals-to-discover/600238/)\n\n4. **Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step via @sejournal, @gregjarboe** (Search Engine Journal, 2026-12-04)\n   Understand the balance between AI shopping assistance and human decision-making in PPC.\n   [Read more](https://www.searchenginejournal.com/shoppers-let-ai-shop-but-want-the-final-say-data-shows/599943/)\n\n5. **CRM with email automation for movers, explained** (HubSpot Marketing, 2026-12-04)\n   Learn how CRM and email automation can be effectively used by moving companies.\n   [Read more](https://blog.hubspot.com/marketing/crm-with-email-automation-for-moving-company)\n\n6. **How to find keywords in Google Analytics 4 (GA4 guide)** (HubSpot Marketing, 2026-12-04)\n   Get a guide on identifying and analyzing keywords using Google Analytics 4.\n   [Read more](https://blog.hubspot.com",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "build_digest",
+            "arg": "marketing"
+          }
+        ],
+        "seconds": 101.04,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "Sure! Here's a brief marketing digest for December 2026:\n\n---\n\n**Marketing Digest: December 2026**\n\n**Key Trends:**\n1. **Sustainability Focus:** Brands are increasingly emphasizing eco-friendly practices and products. Consumers are more conscious of their environmental impact, driving demand for sustainable goods.\n2. **Personalization:** Leveraging AI and big data, companies are offering highly personalized experiences and products tailored to individual preferences and behaviors.\n3. **Digital Transformation:** Continued growth in digital channels, with a strong emphasis on mobile-first strategies. Virtual reality (VR) and augmented reality (AR) are becoming more mainstream in marketing campaigns.\n4. **Health and Wellness:** With a growing focus on mental and physical well-being, brands are integrating wellness into their messaging and product offerings.\n5. **Social Media Engagement:** Platforms like TikTok, Instagram, and Twitter remain dominant, with brands investing heavily in influencer partnerships and interactive content to engage audiences.\n\n**Top Campaigns:**\n1. **Nike's \"Find Your Flow\" Campaign:** A series of short films featuring diverse athletes overcoming personal challenges, emphasizing resilience and self-discovery.\n2. **Apple's \"Apple Unplugged\" Campaign:** A campaign highlighting the benefits of disconnecting from technology, featuring serene landscapes and minimalist design aesthetics.\n3. **Coca-Cola's \"Taste of Home\" Campaign:** A nostalgic campaign celebrating traditional holiday recipes and family gatherings, with a focus on community and togetherness.\n\n**Emerging Technologies:**\n",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 17,
+      "type": "digest",
+      "question": "Підсумуй новини науки.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest science news summaries:\n\n1. **Designing the 'eyes' of NASA's next great space telescope** (Phys.org, 2026-12-04)\n   Learn about the innovative design process for the upcoming space telescope that will significantly enhance our ability to observe the universe.\n\n2. **Bearded dragon experiments show what happens when the brain sleeps but the animal is awake** (Phys.org, 2026-12-04)\n   Discover the intriguing findings from experiments with bearded dragons that reveal the effects of brain activity during sleep on an animal that remains awake.\n\n3. **The changing habitability of Mars and implications for finding life beyond Earth** (Phys.org, 2026-12-04)\n   Explore the evolving conditions on Mars and what this means for the potential discovery of life elsewhere in our solar system.\n\n4. **Hot El Niño conditions set to stick around until at least March** (Phys.org, 2026-12-04)\n   Understand the persistence of the current El Niño conditions and their expected duration, as well as the potential impacts on global weather patterns.\n\n5. **Q&A: Researchers propose two-tier system for AI-era peer review** (Phys.org, 2026-12-04)\n   Gain insights into a proposed two-tier system for peer review in the age of AI, addressing the challenges and opportunities this new era presents.\n\n6. **How do mathematicians verify a proof? Developments in AI are disrupting a centuries‑old process** (Phys.org, 2026-12-04)\n   Learn about the traditional methods mathematicians use to verify proofs and how recent advancements in AI are transforming this long-standing practice.\n\n7. **Lessons from Alaskan lakes challenge a common practice for species reintroduction** (Phys.org, 2026-12-04)\n   Read about the lessons learned from Alaskan lakes that are questioning the effectiveness of a widely-used method for reintroducing species into the wild.\n\n8. **An unprecedented El Niño is making a bad climate situation worse** (Ars Technica, 2026-12-04)\n   Discover the implications of an unprecedented El Niño event on the already challenging climate situation, with potential consequences extending well into 2027.\n\nFor more detailed information on each topic, please visit the provided links.",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "build_digest",
+            "arg": "science"
+          }
+        ],
+        "seconds": 99.2,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "2023-12-15\n\n1. Розробка нової вакцини проти COVID-19: Вчені повідомляють про значні досягнення у розробці нової вакцини проти COVID-19, яка показує високий рівень ефективності та безпечності. Розробка передбачає, що вакцинна серія може бути готова до клінічних випробувань в наступному році.\n\n2. Розкриття життя на Марсі: Розробники космічних досліджень повідомляють про нові докази життя на Марсі, включаючи спостереження за активними ознаками та виявлення мікробіологічних залишків в глибинах кратера Ейр. Ці відкриття підсилюють інтерес до майбутніх місій на Марсі.\n\n3. Розробка квантових комп'ютерів: Компанія Tech Giant X повідомляє про значні досягнення у розробці квантових комп'ютерів, демонструючи новий алгоритм, який може вирішувати складні проблеми, які неможливо вирішити за допомогою традиційних комп'ютерів.\n\n4. Розкриття нових типів нейронних мереж: Розробники машинного навчання повідом",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 18,
+      "type": "digest",
+      "question": "I want a short digest of world news.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here is a short digest of the latest world news:\n\n1. **‘Human zoos’: How France took 134 years to return Indigenous people** (Al Jazeera, 2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/human-zoos-how-france-took-134-years-to-return-indigenous-people?traffic_source=rss)\n\n2. **Man, 28, denies killing politician Ann Widdecombe** (BBC Top Stories, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/cmpw4n9wyz2eo?at_medium=RSS&at_campaign=rss)\n\n3. **Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks** (NYT World, 2026-12-04)\n   [Read more](https://www.nytimes.com/2026/12/04/world/europe/russia-macron-burnham-disinformation.html)\n\n4. **Nationalist protesters in Myanmar rally against UN court’s genocide ruling** (Al Jazeera, 2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/nationalist-protesters-in-myanmar-rally-against-un-courts-genocide-ruling?traffic_source=rss)\n\n5. **Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress** (BBC World, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss)\n\n6. **What we know about deadly accident at Russian nuclear centre** (BBC World, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&at_campaign=rss)\n\n7. **US-backed ‘peacekeeping force’ to enter Gaza: What are the risks?** (Al Jazeera, 2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "build_digest",
+            "arg": "world"
+          }
+        ],
+        "seconds": 104.26,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "As of December 15, 2026, here are some key highlights from around the world:\n\n1. **Global Climate Action**: Major strides have been made in international climate agreements. The Paris Agreement has been updated with stricter emission reduction targets, and several countries have pledged to achieve net-zero carbon emissions by 2040.\n\n2. **Technological Advancements**: Breakthroughs in artificial intelligence and quantum computing have accelerated. AI-driven healthcare solutions have significantly improved patient outcomes, while quantum computers are now being used to solve complex problems in fields like cryptography and materials science.\n\n3. **Economic Shifts**: The global economy continues to recover from the impacts of the COVID-19 pandemic. Emerging markets are experiencing rapid growth, driven by technological innovation and increased global trade. However, economic disparities remain a challenge.\n\n4. **Space Exploration**: Space agencies worldwide have made significant progress. NASA's Artemis program aims to return humans to the Moon by 2030, while private companies like SpaceX and Blue Origin continue to push the boundaries of space travel and exploration.\n\n5. **Geopolitical Tensions**: Tensions between major powers persist, particularly in regions like the South China Sea and Eastern Europe. Diplomatic efforts are ongoing to resolve conflicts and promote stability.\n\n6. **Humanitarian Efforts**: Global humanitarian organizations have been actively involved in addressing crises in regions affected by conflict, climate change, and economic instability. Efforts to combat hunger, disease, and displacement",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 19,
+      "type": "digest",
+      "question": "Зведення з економіки, будь ласка.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest headlines in the economics category:\n\n1. Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed. [CNBC Economy](https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html)\n2. Declining Payrolls and Falling Unemployment? Get Used to It. [NYT Business](https://www.nytimes.com/2026/12/04/business/economy/jobs-economy-labor-market-size.html)\n3. The Public Interrogation of Jensen Huang. [NYT Business](https://www.nytimes.com/2026/12/04/podcasts/the-daily/jensen-huang-hearing.html)\n4. How working toward climate goals might affect housing affordability. [Phys.org](https://phys.org/news/2026-12-climate-goals-affect-housing.html)\n5. Surprise 6,000 fall in US jobs in November ahead of Fed rate decision. [BBC Business](https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss)\n6. Are Tech Stocks a Bargain or Are They Heading for Trouble? [NYT Business](https://www.nytimes.com/2026/12/04/business/tech-stocks-nvidia-proctor-gamble.html)\n7. Ridesharing boosted home prices and restaurant growth in neighborhoods with limited transit access. [Phys.org](https://phys.org/news/2026-12-ridesharing-boosted-home-prices-restaurant.html)\n8. No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them). [TechCrunch](https://techcrunch.com/2026/12/04/no-amazon-didnt-lay-off-goodreads-entire-engineering-team-just-some-of-them/)",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "build_digest",
+            "arg": "economics"
+          }
+        ],
+        "seconds": 92.58,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "Звісно! Ось короткий огляд з економіки, актуальний на початок 2023 року:\n\nУ 2022 році світова економіка продовжувала відновлюватися після впливу пандемії COVID-19. Економічний ріст був різним у різних регіонах, з більш успішними відновленнями у багатьох країнах Азії та Латинської Америки порівняно з деякими країнами Західної Європи та США, які зіткнулися з економічними труднощами через повторні обмеження на здоров'я та відновлювальні заходи.\n\nЦифрова трансформація продовжувала формувати економіку, зростанням онлайн-торгів, цифрових послуг та автоматизації. Цифрова інновація стала ключовою для економічного зростання, але також викликала занепокоєння щодо занепокоєння праці через автоматизацію.\n\nЦінніші енергетичні ресурси та інфраструктура залишалися важливими темами, з акцентом на переход до відновлюваної енергії та зменшення викидів парникових газів. Економічні лідери розглядали інвестиції в інфраструктуру",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 20,
+      "type": "digest",
+      "question": "Digest of programming news, please.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here is a digest of the latest programming news:\n\n1. **First Post** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/ag_pm_dev/first-post-2mi0)\n\n2. **Why crypto.getRandomValues() is not Math.random(), and the password code that gets it right** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/leoho55/why-cryptogetrandomvalues-is-not-mathrandom-and-the-password-code-that-gets-it-right-58p7)\n\n3. **Shipped a Pocket ID one-click template — passkeys in, OIDC out, and the volume I had to promise** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/imapphelp/shipped-a-pocket-id-one-click-template-passkeys-in-oidc-out-and-the-volume-i-had-to-promise-5dn)\n\n4. **No LLM, Just Python: How CAEL Keeps Track of Who Has the Key** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/vynly/no-llm-just-python-how-cael-keeps-track-of-who-has-the-key-oc6)\n\n5. **Step 4: Architecture from the literature** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/lbdremy/step-4-architecture-from-the-literature-5h04)\n\n6. **Debounce vs throttle: two tiny helpers, one mental model** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/leoho55/debounce-vs-throttle-two-tiny-helpers-one-mental-model-54n1)\n\n7. **Lovable app security: 12 checks I run, and 8 I added** (DEV.to, 2026-12-04)\n   [Read more](https://dev.to/zaichenko/lovable-app-security-12-checks-i-run-and-8-i-added-f6i)\n\n8. **GPTBot, ClaudeBot, PerplexityBot: A Developer's Guide to AI Crawlers in robots",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "build_digest",
+            "arg": "programming"
+          }
+        ],
+        "seconds": 101.01,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "As of December 15, 2026, here is a digest of notable programming news:\n\n1. **Advancements in Quantum Computing**: Major tech companies have announced significant breakthroughs in quantum computing. IBM, Google, and Microsoft have released new quantum processors that promise to solve complex problems much faster than classical computers. These advancements are expected to revolutionize fields such as cryptography, materials science, and artificial intelligence.\n\n2. **AI Ethics and Regulation**: Governments worldwide are ramping up efforts to regulate AI technologies. The European Union has proposed new legislation aimed at ensuring AI systems are transparent, accountable, and fair. Meanwhile, the United States is debating comprehensive federal regulations to address ethical concerns and prevent misuse of AI.\n\n3. **Rise of Low-Code Development Platforms**: Low-code platforms have gained immense popularity, enabling developers to build applications with minimal coding. Companies like Microsoft, OutSystems, and Mendix have released new versions of their platforms, making it easier for non-technical users to create complex applications. This trend is democratizing software development and accelerating innovation.\n\n4. **Blockchain and Decentralized Finance (DeFi)**: Blockchain technology continues to evolve, with new applications emerging in various industries. DeFi platforms have seen increased adoption, providing decentralized alternatives to traditional financial services. Innovations in smart contracts and decentralized exchanges are driving growth in this sector.\n\n5. **Edge Computing and IoT**: The proliferation of Internet of Things (IoT) devices has led to increased demand for edge",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 21,
+      "type": "headlines",
+      "question": "Що нового в дизайні?",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest news in the field of design:\n\n1. **Iris van Herpen creates sculpture informed by phytoplankton for Maison Perrier-Jouët at Design Miami** (Dezeen, 2026-12-04)\n   [Read more](https://www.dezeen.com/2026/12/04/iris-van-herpen-perrier-jouet-design-miami/)\n\n2. **Nine illuminating lighting designs on Dezeen Showroom** (Dezeen, 2026-12-04)\n   [Read more](https://www.dezeen.com/2026/12/04/illuminating-lighting-designs-dezeen-showroom/)\n\n3. **Designer Sir Paul Smith pledges estate to foundation** (BBC Business, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/crx20wvxpkk0o?at_medium=RSS&at_campaign=rss)\n\n4. **Steel columns and Japanese cedar form two-tone home in Gifu** (Dezeen, 2026-12-04)\n   [Read more](https://www.dezeen.com/2026/12/04/awai-no-ya-shota-koga-nobuyasu-hattori/)\n\n5. **Who is Ola Znad? Meet the architect Yasmeen Lari says will shape the next 20 years** (Dezeen, 2026-12-04)\n   [Read more](https://www.dezeen.com/2026/12/04/ola-znad-interview-yasmeen-lari-20x20/)\n\n6. **Is Aqua Splash the right colour of the year?** (Dezeen, 2026-12-04)\n   [Read more](https://www.dezeen.com/2026/12/04/pantone-aqua-splash-london-museum-kanal-brussels-dezeen-weekly/)\n\n7. **Hanh Nguyen and Simon Sun design home in Vietnam for \"continuous reconfiguration\"** (Dezeen, 2026-12-03)\n   [Read more](https://www.dezeen.com/2026/12/03/hanh-nguyen-simon-s",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "build_digest",
+            "arg": "design"
+          }
+        ],
+        "seconds": 105.19,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "На дату 2023 року, дизайн продовжував еволюціонувати, зосереджуючись на інтеграції технологій, зосередженні на користувацькому досвіді та адаптивності. Ось деякі ключові тенденції, які могли б бути актуальними на 2026 рік:\n\n1. Інтерактивний та динамічний дизайн: Використання алгоритмів та машинного навчання для створення дизайнів, які адаптуються до поведінки та вподобань користувача.\n\n2. Інклюзивний дизайн: Зосередження на створенні інтерфейсів та продуктів, які доступні для широкого кола користувачів, включаючи ті з обмеженими можливостями.\n\n3. Зелений дизайн: Зростання уваги до екологічно чистих дизайнерських практик, зосереджуючись на мінімізації відходів та використанні сталих матеріалів.\n\n4. Нейроморфні дизайни: Використання знань про мозок для створення дизайнів, які можуть взаємодіяти з користувачами на нейронному рівні, забезпечуючи більш інтуїтивно зрозумілий досвід.\n\n5. Універсальні дизайни: Створення продуктів та інтерфейс",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 22,
+      "type": "headlines",
+      "question": "Show me the newest marketing headlines.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the newest marketing headlines:\n\n1. \"What 80+ Build-in-Public Posts Taught Me (With Real Numbers)\" - DEV.to, 2026-12-04\n2. \"How to Submit a Sitemap to Google and Bing (and Check It Actually Worked)\" - DEV.to, 2026-12-04\n3. \"Google Brings Search’s AI Slop Signals To Discover via @sejournal, @MattGSouthern\" - Search Engine Journal, 2026-12-04\n4. \"Shoppers Let AI Shop But Want The Final Say, Data Shows – Where PPC Wins The Review Step via @sejournal, @gregjarboe\" - Search Engine Journal, 2026-12-04\n5. \"CRM with email automation for movers, explained\" - HubSpot Marketing, 2026-12-04\n6. \"How to find keywords in Google Analytics 4 (GA4 guide)\" - HubSpot Marketing, 2026-12-04\n7. \"Google’s UK AI Click Tag Travels With Shared Links via @sejournal, @MattGSouthern\" - Search Engine Journal, 2026-12-04\n8. \"Google’s Core Update Saw Blog Traffic Fall As Store Pages Gained via @sejournal, @MattGSouthern\" - Search Engine Journal, 2026-12-04\n\nPlease note that the list provided is not exhaustive as there may be more articles published on these topics.",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "get_articles",
+            "arg": "marketing"
+          }
+        ],
+        "seconds": 68.09,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "I don't have real-time browsing capabilities, but I can share some common trends and topics in marketing headlines as of my last update in October 2023. Here are some examples of what you might find in recent marketing headlines:\n\n1. \"AI Revolutionizes Personalized Marketing Strategies\"\n2. \"Influencer Marketing: The New Gold Standard\"\n3. \"Sustainability in Marketing: Brands Going Green\"\n4. \"The Rise of Interactive Content in Digital Campaigns\"\n5. \"Leveraging TikTok for Viral Marketing Success\"\n6. \"Voice Search Optimization: Preparing for the Future\"\n7. \"Data Privacy Concerns Impact Marketing Tactics\"\n8. \"Augmented Reality: Transforming Customer Experiences\"\n9. \"The Power of Storytelling in Brand Marketing\"\n10. \"Social Media Algorithms: Navigating the New Landscape\"\n\nFor the most up-to-date marketing headlines, I recommend checking the latest articles on reputable marketing websites, news outlets, or social media platforms.",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 23,
+      "type": "headlines",
+      "question": "Останні заголовки зі світу.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest headlines from the world category:\n\n- ‘Human zoos’: How France took 134 years to return Indigenous people (Al Jazeera, 2026-12-04)\n- Man, 28, denies killing politician Ann Widdecombe (BBC Top Stories, 2026-12-04)\n- Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks (NYT World, 2026-12-04)\n- Nationalist protesters in Myanmar rally against UN court’s genocide ruling (Al Jazeera, 2026-12-04)\n- Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress (BBC World, 2026-12-04)\n- What we know about deadly accident at Russian nuclear centre (BBC World, 2026-12-04)\n- US-backed ‘peacekeeping force’ to enter Gaza: What are the risks? (Al Jazeera, 2026-12-04)\n- Second US judge blocks Trump's plan to build giant arch (BBC Top Stories, 2026-12-04)",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "get_articles",
+            "arg": "world, 2026-12-15"
+          }
+        ],
+        "seconds": 58.67,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "Я не маю можливості доступу до реального часу або до новинних баз даних, але я можу допомогти вам з загальними тенденціями або заголовками, які могли бути актуальними до початку 2023 року. Якщо вам потрібні оновлення щодо конкретних подій або тем, будь ласка, дайте мені знати, і я зроблю все можливе, щоб надати вам інформацію на основі знань, які я мав до початку 2023 року. Якщо вам потрібні оновлення щодо подій, які відбулися після цього часу, вам потрібно буде звернутися до оновлених новинних джерел.",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 24,
+      "type": "headlines",
+      "question": "Which science stories are the latest?",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "The latest science stories are:\n- Designing the 'eyes' of NASA's next great space telescope (Phys.org, 2026-12-04)\n- Bearded dragon experiments show what happens when the brain sleeps but the animal is awake (Phys.org, 2026-12-04)\n- The changing habitability of Mars and implications for finding life beyond Earth (Phys.org, 2026-12-04)\n- Hot El Niño conditions set to stick around until at least March (Phys.org, 2026-12-04)\n- Q&A: Researchers propose two-tier system for AI-era peer review (Phys.org, 2026-12-04)\n- How do mathematicians verify a proof? Developments in AI are disrupting a centuries‑old process (Phys.org, 2026-12-04)\n- Lessons from Alaskan lakes challenge a common practice for species reintroduction (Phys.org, 2026-12-04)\n- An unprecedented El Niño is making a bad climate situation worse (Ars Technica, 2026-12-04)",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "get_articles",
+            "arg": "science"
+          }
+        ],
+        "seconds": 53.28,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "As of December 15, 2023, here are some of the latest science stories:\n\n1. **Advancements in Quantum Computing**: Researchers have made significant progress in quantum computing, achieving new milestones in qubit stability and error correction. This progress brings us closer to practical quantum computers that could revolutionize fields like cryptography and materials science.\n\n2. **Breakthrough in CRISPR Technology**: Scientists have developed a new CRISPR-based technique that allows for more precise and efficient gene editing. This breakthrough could lead to new treatments for genetic disorders and enhance agricultural productivity by creating crops with improved resistance to diseases and environmental stressors.\n\n3. **Discovery of New Exoplanets**: Astronomers have discovered several new exoplanets using advanced telescopes and observation techniques. These discoveries provide valuable insights into the diversity of planetary systems and the potential for life beyond Earth.\n\n4. **Advances in Renewable Energy**: Researchers have developed new materials for solar panels that significantly increase their efficiency and reduce production costs. Additionally, there have been breakthroughs in wind turbine technology, leading to more efficient and cost-effective wind energy solutions.\n\n5. **Mars Rover Discoveries**: NASA's Perseverance rover has been exploring Mars, uncovering new geological formations and searching for signs of ancient microbial life. Recent findings include evidence of ancient riverbeds and organic molecules, providing clues about the planet's history and potential habitability.\n\n6. **Innovations in Artificial Intelligence**: AI researchers have developed new",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 25,
+      "type": "headlines",
+      "question": "Які зараз новини в економіці?",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest economic news headlines:\n\n1. Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed (CNBC Economy, 2026-12-04)\n2. Declining Payrolls and Falling Unemployment? Get Used to It. (NYT Business, 2026-12-04)\n3. The Public Interrogation of Jensen Huang (NYT Business, 2026-12-04)\n4. How working toward climate goals might affect housing affordability (Phys.org, 2026-12-04)\n5. Surprise 6,000 fall in US jobs in November ahead of Fed rate decision (BBC Business, 2026-12-04)\n6. Are Tech Stocks a Bargain or Are They Heading for Trouble? (NYT Business, 2026-12-04)\n7. Ridesharing boosted home prices and restaurant growth in neighborhoods with limited transit access (Phys.org, 2026-12-04)\n8. No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them) (TechCrunch, 2026-12-04)",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "get_articles",
+            "arg": "economics"
+          }
+        ],
+        "seconds": 59.07,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "На момент останнього оновлення у червні 2023 року, я не можу надати актуальні новини, але я можу дати вам загальну інформацію про економічні тенденції, які могли вплинути на ситуацію на дату 15 грудня 2026 року. Для останніх новин, зверніть увагу до надійних новинних джерел, таких як Bloomberg, The New York Times, Financial Times або вашого місцевого новинного сервісу. Якщо у вас є конкретний аспект економіки, про який ви хочете дізнатися, будь ласка, повідомте мені, і я надам вам найбільш актуальну інформацію, доступну до червня 2023 року.",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 26,
+      "type": "search",
+      "question": "Find news about Nvidia.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are some recent news articles related to Nvidia and its CEO, Jensen Huang:\n\n1. Silicon Valley’s spying problem goes beyond Nvidia. (NYT Business, 2026-12-04, programming)\n2. The Public Interrogation of Jensen Huang (NYT Business, 2026-12-04, economics)\n3. Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress (BBC World, 2026-12-04, world)\n4. Jensen Huang’s testimony does not compute (The Verge, 2026-12-04, other)\n5. Are Tech Stocks a Bargain or Are They Heading for Trouble? (NYT Business, 2026-12-04, economics)\n6. Congress Isn’t Done With Jensen Huang (NYT Business, 2026-12-04, other)\n7. Jensen Huang says AI chips were smuggled into China in bruising Senate hearing (BBC Business, 2026-12-04, world)\n8. Scams, Lawsuits and Data Centers: The Man Married to Alice Huang (NYT Business, 2026-12-04, economics)\n\nThese articles cover a range of topics including programming, economics, world events, and other news related to Nvidia and its CEO.",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "search_news",
+            "arg": "Nvidia"
+          }
+        ],
+        "seconds": 61.67,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "As of my last update in October 2023, I don't have real-time access to the internet to fetch the latest news. However, I can provide you with some general information about Nvidia and how you might find the latest news about them.\n\nNvidia is a leading technology company known for its graphics processing units (GPUs) and artificial intelligence (AI) solutions. They are widely recognized for their contributions to gaming, professional visualization, and AI research.\n\nTo find the latest news about Nvidia, you can check the following sources:\n\n1. **Official Nvidia Website**: Visit Nvidia's official website (https://www.nvidia.com/) for press releases, announcements, and updates directly from the company.\n\n2. **Tech News Websites**: Websites like TechCrunch, The Verge, Wired, and Ars Technica frequently cover news about Nvidia and other tech companies.\n\n3. **Financial News Websites**: Websites like Bloomberg, Reuters, and CNBC often report on Nvidia's stock performance and financial news.\n\n4. **Social Media**: Follow Nvidia on platforms like Twitter (https://twitter.com/Nvidia) for real-time updates and announcements.\n\n5. **Google News**: Use Google News to search for \"Nvidia news\" and get a variety of articles from different sources.\n\nRemember to check the publication date to ensure you are getting the most recent information. If you need more specific details or have a particular aspect of Nvidia's news you're interested in, let me know!",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 27,
+      "type": "search",
+      "question": "Знайди новини про Google.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest news articles related to Google:\n\n1. A Developer's Guide to AI Crawlers in robots.txt (DEV.to, 2026-12-04, programming): This article provides a guide for developers on how to use AI crawlers in robots.txt, a file used to instruct web crawlers on how to interact with a website.\n\n2. WordPress Emails Going to Spam: Fix SPF, DKIM and DMARC (DEV.to, 2026-12-04, programming): This article discusses how to fix issues with WordPress emails going to spam by setting up SPF, DKIM, and DMARC records.\n\n3. Idenplane: a self-hosted, open-source Keycloak alternative written in TypeScript (DEV.to, 2026-12-04, programming): This article introduces Idenplane, an open-source alternative to Keycloak that is self-hosted and written in TypeScript.\n\n4. How to Submit a Sitemap to Google and Bing (and Check It Actually Worked) (DEV.to, 2026-12-04, marketing): This article explains how to submit a sitemap to Google and Bing and how to verify that it worked.\n\n5. Google Brings Search’s AI Slop Signals To Discover via @sejournal, @MattGSouthern (Search Engine Journal, 2026-12-04, marketing): This article discusses how Google has introduced slop signals to its search results to improve the accuracy of its AI search engine.\n\n6. The Google Pixel Watch 5 is still nearly 30 percent off following Black Friday (The Verge, 2026-12-04, programming): This article reports that the Google Pixel Watch 5 is still nearly 30 percent off following Black Friday.\n\n7. Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill) (Hacker News, 2026-12-04, programming): This article discusses a situation where Google's Cloud Platform's AI alert system fired for 10 hours late, resulting in a $76K bill.\n\n8. How to find keywords in Google Analytics 4 (GA4 guide) (HubSpot Marketing, 2026-12-04, marketing): This article provides a guide on how to find keywords in Google Analytics 4 (",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "search_news",
+            "arg": "google"
+          }
+        ],
+        "seconds": 93.86,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "На дату 15 грудня 2026 року, я не можу надавати актуальні новини, оскільки я не маю можливості доступу до реального часу або до поточного веб-спостереження. Однак, я можу дати вам загальну інформацію про те, як знаходити останні новини про Google на цю дату.\n\nЩоб знайти останні новини про Google на 15 грудня 2026 року, ви можете скористатися наступними методами:\n\n1. **Офіційний веб-сайт Google**: Перейдіть на веб-сайт Google (news.google.com) і знайдіть останні новини та оголошення про компанію.\n\n2. **Новини**: Використовуйте пошуковий двигун, наприклад, Google, і введіть «новини про Google 15 грудня 2026», щоб знайти останні статті.\n\n3. **Соціальні мережі**: Перевірте сторінки новинних агентств на платформах соціальних мереж, таких як Twitter, Facebook або LinkedIn, де новинні агентства часто поділяють останні новини.\n\n4. **Новинні агентства**: Перевірте новинні агентства, такі як The New York Times, BBC, The Guardian, Reuters або CNBC, які часто надають ог",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 28,
+      "type": "search",
+      "question": "Знайди новини про Україну.",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest news articles related to Ukraine:\n\n1. **‘Human zoos’: How France took 134 years to return Indigenous people** (Al Jazeera, 2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/human-zoos-how-france-took-134-years-to-return-indigenous-people?traffic_source=rss)\n\n2. **Man, 28, denies killing politician Ann Widdecombe** (BBC Top Stories, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/cmpw4n9wyz2eo?at_medium=RSS&at_campaign=rss)\n\n3. **Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks** (NYT World, 2026-12-04)\n   [Read more](https://www.nytimes.com/2026/12/04/world/europe/russia-macron-burnham-disinformation.html)\n\n4. **Nationalist protesters in Myanmar rally against UN court’s genocide ruling** (Al Jazeera, 2026-12-04)\n   [Read more](https://www.aljazeera.com/news/2026/12/4/nationalist-protesters-in-myanmar-rally-against-un-courts-genocide-ruling?traffic_source=rss)\n\n5. **Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress** (BBC World, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss)\n\n6. **What we know about deadly accident at Russian nuclear centre** (BBC World, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/videos/cqkgmkv87g0vo?at_medium=RSS&at_campaign=rss)\n\n7. **US-backed ‘peacekeeping force’ to enter Gaza: What are the risks?** (Al Jazeera, 2026-12-04)\n   [Read more](https://www.aljazeera.com/news/",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "search_news",
+            "arg": "Ukraine"
+          },
+          {
+            "tool": "build_digest",
+            "arg": "world"
+          },
+          {
+            "tool": "search_news",
+            "arg": "Ukraine"
+          }
+        ],
+        "seconds": 124.01,
+        "tool_ok": true,
+        "grounded": false,
+        "success": false
+      },
+      "plain": {
+        "answer": "На момент останнього оновлення у 2023 році, я не можу надавати реальні новини, але можу надати вам загальну інформацію про останні події, пов'язані з Україною, до початку 2023 року. Якщо ви шукаєте конкретні новини про Україну, я рекомендую перевірити останні оновлення від надійних новинних джерел, таких як BBC, CNN, Reuters або українські новинні агентства, такі як UNIAN, Редакція 112 або Українська правда. Зверніть увагу, що новини можуть швидко змінюватися, особливо в контексті глобальних подій та місцевих новин.",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 29,
+      "type": "search",
+      "question": "Any news about OpenAI?",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Here are the latest economic news articles related to OpenAI:\n\n1. **Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed** (CNBC Economy, 2026-12-04)\n   [Read more](https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html)\n\n2. **Declining Payrolls and Falling Unemployment? Get Used to It.** (NYT Business, 2026-12-04)\n   [Read more](https://www.nytimes.com/2026/12/04/business/economy/jobs-economy-labor-market-size.html)\n\n3. **The Public Interrogation of Jensen Huang** (NYT Business, 2026-12-04)\n   [Read more](https://www.nytimes.com/2026/12/04/podcasts/the-daily/jensen-huang-hearing.html)\n\n4. **How working toward climate goals might affect housing affordability** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-climate-goals-affect-housing.html)\n\n5. **Surprise 6,000 fall in US jobs in November ahead of Fed rate decision** (BBC Business, 2026-12-04)\n   [Read more](https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss)\n\n6. **Are Tech Stocks a Bargain or Are They Heading for Trouble?** (NYT Business, 2026-12-04)\n   [Read more](https://www.nytimes.com/2026/12/04/business/tech-stocks-nvidia-proctor-gamble.html)\n\n7. **Ridesharing boosted home prices and restaurant growth in neighborhoods with limited transit access** (Phys.org, 2026-12-04)\n   [Read more](https://phys.org/news/2026-12-ridesharing-boosted-home-prices-restaurant.html)\n\n8. **No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them)**",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "search_news",
+            "arg": "OpenAI"
+          },
+          {
+            "tool": "build_digest",
+            "arg": "economics"
+          }
+        ],
+        "seconds": 118.51,
+        "tool_ok": true,
+        "grounded": false,
+        "success": false
+      },
+      "plain": {
+        "answer": "As of my last update in October 2023, there hasn't been any specific news about OpenAI released after that time. However, OpenAI continues to be a significant player in the field of artificial intelligence, working on advancing AI technologies and ensuring their safe and ethical use. For the most recent updates, I recommend checking the latest news sources or OpenAI's official communications.",
+        "grounded": false,
+        "success": false
+      }
+    },
+    {
+      "id": 30,
+      "type": "search",
+      "question": "Що пишуть про Китай?",
+      "n_expected_titles": 8,
+      "agent": {
+        "answer": "Recent news about China includes a variety of topics:\n\n1. A Senate hearing where Jensen Huang, CEO of Nvidia, discussed allegations of AI chips being smuggled into China.\n2. Young Africans are increasingly interested in studying and working in China, according to a report.\n3. China is looking to regulate the relationships between humans and robots.\n4. Jensen Huang's credibility was questioned during a Senate hearing, with discussions about the Nvidia scandal.\n5. There were key moments from Jensen Huang's first public US Senate hearing, which were covered by BBC World.\n\nThese articles span across different categories, including business, world, and other topics.",
+        "finished": true,
+        "fallback": false,
+        "tool_calls": [
+          {
+            "tool": "search_news",
+            "arg": "China"
+          }
+        ],
+        "seconds": 44.94,
+        "tool_ok": true,
+        "grounded": true,
+        "success": true
+      },
+      "plain": {
+        "answer": "На дату 2026-12-15, я не можу надати актуальну новинну інформацію, але я можу дати вам загальну інформацію про останні тенденції та теми, пов'язані з Китаєм, які можуть бути актуальними на цей час. Ось деякі загальні теми, які можуть бути актуальними:\n\n1. **Політика**: Китай продовжує розвивати свою зовнішню політику, зосереджуючись на зміцненні своїх відносин з іншими країнами, включаючи відносини з Сполученими Штатами, Європою та країнами Азії.\n\n2. **Економіка**: Китай, як одна з головних світових економічних сил, постійно працює над зміцненням своєї економіки, зосереджуючись на інноваціях, технологіях та переході до більш зелених та технологічних економік.\n\n3. **Технології**: Китай продовжує бути лідером у таких галузях, як квантова технологія, космічна промисловість та інтернет-освіта, зосереджуючись на досягненні технологічних проривів.\n\n4. **Загрози здоров'я**",
         "grounded": false,
         "success": false
       }

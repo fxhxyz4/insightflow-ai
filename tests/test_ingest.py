@@ -1,7 +1,7 @@
 import json
 import sqlite3
 
-from src.ingest import clean_summary, normalize_url, restore
+from src.ingest import clean_summary, normalize_url, restore, snapshot
 
 
 def test_hacker_news_boilerplate_removed():
@@ -41,3 +41,24 @@ def test_clean_summary_removes_nature_doi():
     assert clean_summary("Nature, Published online: 05 November 2026; doi:10.1038/d41586-026-01 Real text.").endswith(
         "Real text."
     )
+
+
+def test_snapshot_is_named_after_last_fetch(tmp_path):
+    row = {
+        "id": "a1",
+        "url": "https://e.com/a",
+        "title": "T",
+        "summary": "S",
+        "published": "2026-12-03T00:00:00+00:00",
+        "source": "X",
+        "feed_category": None,
+        "fetched_at": "2026-12-04T15:00:00+00:00",
+        "category": "world",
+    }
+    src = tmp_path / "in.jsonl"
+    src.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    db = tmp_path / "news.db"
+    restore(src, db)
+    snapshot(db, tmp_path / "snap")
+    out = tmp_path / "snap" / "2026-12-04.jsonl"
+    assert json.loads(out.read_text(encoding="utf-8"))["category"] == "world"

@@ -52,12 +52,14 @@ Check the key: `source .env && curl -s https://api.typesafe.ai/v1/models -H "Aut
 python -m src.ingest --check           # test the RSS feeds, saves nothing
 python -m src.ingest                   # collect news into data/news.db
 python -m src.ingest --restore         # fresh clone: rebuild data/news.db from the latest snapshot (adds, never overwrites)
-python -m src.ingest --snapshot        # freeze the data: data/snapshot/<date>.jsonl
+python -m src.ingest --restore data/snapshot/2026-12-01.jsonl   # a specific snapshot (2026-12-01: classifiers, 2026-12-04: agent)
+python -m src.ingest --snapshot        # freeze the data: data/snapshot/<last collection date>.jsonl
 python -m src.run_daily --no-ingest    # classify the restored news (auto: jev with a key, else baseline) and build the digest
 ```
 
-If you collected into an **empty** `data/news.db`, run `--restore` **before** `--snapshot`: `--restore` always takes the
-newest snapshot, and a snapshot of only today's news would not contain the items of `eval/labelset.csv`.
+If you collected into an **empty** `data/news.db`, run `--restore` **before** `--snapshot`: a snapshot of only today's news
+would not contain the items of `eval/labelset.csv`. `--restore` only adds items, so to reproduce a result exactly, delete
+`data/news.db` first and restore the snapshot that result was made on.
 Check that all labelled items are in the DB:
 
 ```zsh
@@ -79,7 +81,7 @@ python -m eval.eval_classify --models phi qwen3 jev    # full comparison with th
 python -m eval.eval_classify --models jev              # only Jev; summary_classify.csv still lists every saved method
 python -m eval.compare                                 # confidence intervals of the differences (paired bootstrap)
 python -m eval.eval_agent --models phi qwen3           # agent with tools vs the same model without tools (needs classified news)
-python -m eval.eval_agent --models phi qwen3 --legacy  # the same with the agent before the fix (no tool-result fallback, hard digest cut)
+python -m eval.eval_agent --models phi qwen3 --legacy  # the agent before the fixes (no tool-result fallback, no repeat guard, hard digest cut); run in the same session
 python -m eval.make_tables                             # tables for the note: docs/results_tables_ua.md (+ Jev confidence table)
 
 python -m src.chat --trace             # talk to the agent, show Thought/Action/Observation steps
@@ -99,13 +101,13 @@ jupyter lab
 
 ## 3. Models
 
-Local LLMs are defined in `config/runtime.py` (`MODELS`). Default model of the agent: `phi`.
+Local LLMs are defined in `config/runtime.py` (`MODELS`). Default model of the agent: `qwen3` (30/30 in the agent evaluation, Phi-4-mini 28/30, at the same speed).
 Default classifier of the daily run: `auto` (Jev with a key, otherwise the TF-IDF baseline).
 
-| Name    | Model                       | Note                                 |
-| ------- | --------------------------- | ------------------------------------ |
-| `phi`   | Phi-4-mini-instruct, Q4_K_M | used in the course, default          |
-| `qwen3` | Qwen3-4B, Q4_K_M            | safe second model for the comparison |
+| Name    | Model                       | Note                                |
+| ------- | --------------------------- | ----------------------------------- |
+| `phi`   | Phi-4-mini-instruct, Q4_K_M | second model for the comparison     |
+| `qwen3` | Qwen3-4B, Q4_K_M            | agent default; thinking mode is off |
 
 GGUF files are downloaded from Hugging Face on first use and cached (`~/.cache/huggingface`, or `./models` in Docker).
 The project runs on CPU only.
