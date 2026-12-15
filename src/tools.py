@@ -91,7 +91,11 @@ class Toolbox:
         rows = conn.execute(sql, words + [self.limit]).fetchall()
         conn.close()
         if not rows:
-            return f"No news found for '{arg}'."
+            return (
+                f"No news found for '{arg}'. News titles are in English, so search with English keywords. "
+                f"The database has only these categories: {', '.join(CATEGORIES)}. "
+                "If the topic is not covered, say so in the Final Answer."
+            )
         return "\n".join(f"- {t} ({src}, {(pub or '')[:10]}, {cat})" for t, src, pub, cat, _ in rows)
 
     def build_digest(self, arg):

@@ -33,6 +33,8 @@ def test_tools(tmp_path):
     assert tb.get_articles("sport").startswith("ERROR: unknown category")
     assert "about world" in tb.search_news("world")
     assert tb.search_news("zz").startswith("ERROR")
+    empty = tb.search_news("спорт")
+    assert empty.startswith("No news found for 'спорт'.") and "English keywords" in empty and "economics" in empty
     assert "## design" in tb.build_digest("design")
 
 
