@@ -9,7 +9,7 @@ MODELS = {
     "phi": {"repo_id": "bartowski/microsoft_Phi-4-mini-instruct-GGUF", "filename": "*Q4_K_M.gguf"},
     "qwen3": {"repo_id": "bartowski/Qwen_Qwen3-4B-GGUF", "filename": "*Q4_K_M.gguf", "empty_think": True},
 }
-DEFAULT_MODEL = "phi"
+DEFAULT_MODEL = "qwen3"
 
 JEV_DEFAULTS = {
     "base_url": "https://api.typesafe.ai",

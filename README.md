@@ -4,7 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/github/license/fxhxyz4/insightflow-ai)
 ![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
-![Tests](https://img.shields.io/badge/tests-48%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-49%20passed-brightgreen)
 ![Last commit](https://img.shields.io/github/last-commit/fxhxyz4/insightflow-ai)
 ![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)
 ![CPU only](https://img.shields.io/badge/runs%20on-CPU%20only-lightgrey)
@@ -13,7 +13,7 @@ A scheduled news digest agent (topic: Agentic AI).
 RSS feeds ▶ category classification ▶ ReAct agent with tools ▶ periodic report.
 
 - **Classification baseline:** TF-IDF + logistic regression (trained on weak labels from topic-specific feeds).
-- **AI method:** a local LLM (Phi-4-mini by default, Q4_K_M, CPU), zero-shot, output constrained by a grammar.
+- **AI method:** local LLMs (Phi-4-mini and Qwen3-4B, Q4_K_M, CPU): zero-shot classification with output constrained by a grammar, and the agent (Qwen3-4B by default).
 - **Decision model:** [Jev](https://docs.typesafe.ai) (TypeSafe AI, a "System One" model, cloud API). It does not generate text: for a `choice` question it returns the category, probabilities for every category and a confidence value.
 - **Agent:** ReAct from scratch (a text loop of Thought/Action/Observation, no frameworks).
 - **Agent baseline:** the same model without tools (it cannot see the database, so it makes things up).
@@ -57,10 +57,15 @@ The same commands are available in the `Makefile` (`make restore`, `make classif
 **Clean clone, full reproducible run:**
 
 ```zsh
-python -m src.ingest --restore       # data/news.db from the snapshot
-python -m src.run_daily --no-ingest  # categories for items that have none + digest
+python -m src.ingest --restore data/snapshot/2026-12-01.jsonl   # data the classifiers were compared on
+python -m src.run_daily --no-ingest                             # categories for items that have none + digest
 python -m eval.eval_classify --models phi qwen3 jev && python -m eval.compare
-python -m eval.eval_agent --models phi qwen3 && python -m eval.make_tables
+
+rm data/news.db
+python -m src.ingest --restore data/snapshot/2026-12-04.jsonl   # data the agent was evaluated on (already classified)
+python -m eval.eval_agent --models phi qwen3
+python -m eval.eval_agent --models phi qwen3 --legacy           # the agent before the fixes, same session
+python -m eval.make_tables
 ```
 
 The notebook `notebooks/insightflow.ipynb` only runs these modules and shows the results.
@@ -87,10 +92,13 @@ The database must be classified before asking the agent (`python -m src.run_dail
 
 - `SEED` in `config/config.py`, `temperature=0`, pinned versions in `requirements.txt`.
 - Jev is a hosted model: the API only offers the `jev-latest` / `jev-preview` aliases, but every response names the exact build (`jev-1.14.0`). It is saved in `eval/results/jev.json` (`model_version`) together with the confidence and probabilities for every item.
-- Data: RSS feeds change daily, so the source of truth is the snapshot `data/snapshot/<date>.jsonl` and `eval/labelset.csv`.
-  `--restore` takes the newest snapshot (`2026-12-01.jsonl`, 1423 items from 27 feeds, including all of `2026-11-07.jsonl`
-  on which the labelling was done). Always run `--restore` before `--snapshot` after collecting into an empty DB.
-  On a clean clone, `python -m src.ingest --restore` creates `data/news.db` from the snapshot, and the evaluations then work.
+- Data: RSS feeds change daily, so the source of truth is the snapshots in `data/snapshot/` and `eval/labelset.csv`.
+  `2026-12-01.jsonl` (1423 items from 27 feeds, including all of `2026-11-07.jsonl` on which the labelling was done) is the
+  data of the classifier comparison; `2026-12-04.jsonl` (1951 items, classified by Jev) is the data of the agent evaluation.
+  `--restore FILE` loads a given snapshot, `--restore` alone loads the newest one; it only adds items, so start from an
+  empty `data/news.db` to reproduce a result exactly. `--snapshot` names the file after the last collection date.
+- The agent's answers depend on the date in its prompt and on which news fall into the "last 24 hours" window, so its
+  variants are compared only within one session (see `docs/agent_tools.md`, section 4).
 - The test set was labelled by hand (rules: `docs/labeling.md`). It has 137 news items (another 47 are labelled `other` and are not part of the comparison).
 
 ## Results
@@ -110,8 +118,14 @@ Jev is the only method that beats the baseline overall beyond sampling noise: ac
 baseline; on topic-specific feeds the baseline is already strong, and the local LLMs are worse than it there.
 The most frequent Jev error is world ▶ economics (sanctions, trade, oil). The whole Jev evaluation used
 71 321 input tokens (about $0.003). Speeds are not directly comparable: Jev runs on TypeSafe's servers, the LLMs on a
-laptop CPU. Agent with tools: Phi 14/15 and Qwen3 14/15 queries (90 s and 153 s per query), versus 0/15 without tools;
-both failures are marketing queries where the model ran out of steps after a correct tool call.
+laptop CPU.
+
+Agent (30 queries, both variants run in one session on 2026-12-15): the right tool was called in 30/30 queries by both
+models. With tools Qwen3-4B answered 30/30 and Phi-4-mini 28/30 with real news from the database; the same models without
+tools answered 0/30. The fixes (whole-item digest, no repeated calls, tool-result fallback) removed unfinished answers
+(Phi 28 ▶ 30, Qwen3 29 ▶ 30 of 30 finished) and changed accuracy by at most one query. Turning off Qwen3's thinking mode
+mattered more: before it, answers were cut off by the token limit and a query took 195 s on average, now 81 s.
+Details and failure analysis: `docs/agent_tools.md`.
 
 ## Structure
 

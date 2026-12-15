@@ -1,4 +1,5 @@
 import json
+from statistics import median
 
 import pandas as pd
 
@@ -80,9 +81,18 @@ def agent_tables():
     parts = []
     p = RESULTS / "summary_agent.csv"
     if p.exists():
+        df = pd.read_csv(p)
+        medians = {}
+        for path in RESULTS.glob("agent_*.json"):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            key = (data["summary"]["model"], data["summary"].get("variant", "improved"))
+            medians[key] = round(median(r["agent"]["seconds"] for r in data["rows"]), 1)
+        if "variant" in df:
+            df["agent_sec_median"] = [medians.get((m, v)) for m, v in zip(df["model"], df["variant"], strict=False)]
         parts.append(
             "### Таблиця 3. Агент з інструментами проти тієї ж моделі без інструментів\n\n"
-            + md(pd.read_csv(p).round(3))
+            + md(df.round(3))
+            + "\n\nagent_sec_per_query - середнє, agent_sec_median - медіана (стійка до одиничних затримок)."
         )
     fails, fb = [], []
     for path in sorted(RESULTS.glob("agent_*.json")):
@@ -110,12 +120,12 @@ def agent_tables():
                         "grounded": a["grounded"],
                         "finished": a["finished"],
                         "Відповідь (початок)": a["answer"][:120].replace("\n", " ").replace("|", "/"),
-                        "Причина (заповнити вручну)": "",
                     }
                 )
     if fails:
         parts.append(
-            "### Таблиця 4. Запити, які агент не пройшов автоматично (розбір вручну)\n\n" + md(pd.DataFrame(fails))
+            "### Таблиця 4. Запити, які агент не пройшов (розбір причин - docs/agent_tools.md)\n\n"
+            + md(pd.DataFrame(fails))
         )
     if fb:
         parts.append(

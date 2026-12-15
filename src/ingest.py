@@ -6,6 +6,7 @@ import re
 import sqlite3
 from collections import Counter
 from datetime import UTC, datetime
+from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import feedparser
@@ -151,13 +152,14 @@ def clean_db(db_path=DB_PATH):
         print(f"{labelset.name}: описи оновлено, мітки збережено")
 
 
-def snapshot(db_path=DB_PATH):
+def snapshot(db_path=DB_PATH, snapshot_dir=SNAPSHOT_DIR):
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     rows = [dict(r) for r in conn.execute("SELECT * FROM articles ORDER BY published")]
     conn.close()
-    SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
-    path = SNAPSHOT_DIR / f"{datetime.now().date()}.jsonl"
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    last_fetch = max((r["fetched_at"] or "" for r in rows), default="")[:10]
+    path = snapshot_dir / f"{last_fetch or datetime.now().date()}.jsonl"
     with open(path, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -184,11 +186,17 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--check", action="store_true", help="лише перевірити фіди")
     ap.add_argument("--snapshot", action="store_true", help="вивантажити БД у JSONL")
-    ap.add_argument("--restore", action="store_true", help="відновити БД зі знімка JSONL")
+    ap.add_argument(
+        "--restore",
+        nargs="?",
+        const="latest",
+        metavar="FILE",
+        help="відновити БД зі знімка JSONL (за замовчуванням найновішого в data/snapshot)",
+    )
     ap.add_argument("--clean-db", action="store_true", help="очистити описи в уже збереженій БД")
     args = ap.parse_args()
     if args.restore:
-        restore()
+        restore(None if args.restore == "latest" else Path(args.restore))
     elif args.clean_db:
         clean_db()
     elif args.snapshot:
