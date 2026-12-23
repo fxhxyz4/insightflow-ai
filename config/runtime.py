@@ -11,6 +11,9 @@ MODELS = {
 }
 DEFAULT_MODEL = "qwen3"
 
+REMOTE_MODELS = {"gemma4": "gemma4-26b"}
+REMOTE_DEFAULTS = {"timeout": 60, "retries": 4}
+
 JEV_DEFAULTS = {
     "base_url": "https://api.typesafe.ai",
     "model": "jev-latest",

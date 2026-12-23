@@ -18,7 +18,7 @@
     }
   },
   "n_train": 1092,
-  "seconds_per_item": 0.0108,
+  "seconds_per_item": 0.0096,
   "predictions": {
     "a847314b4ebf3a207a6bd18b0ffeebc02a747f5b": "economics",
     "543863fdee3d288795e42c0f9c31e028eac5f506": "economics",

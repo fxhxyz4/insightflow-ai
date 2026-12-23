@@ -79,6 +79,7 @@ python -m eval.eval_classify --models phi --limit 20   # quick trial, saved to e
 python -m eval.eval_classify --models jev --limit 10   # quick Jev trial (needs TYPESAFE_API_KEY), eval/results/trial/
 python -m eval.eval_classify --models phi qwen3 jev    # full comparison with the TF-IDF baseline
 python -m eval.eval_classify --models jev              # only Jev; summary_classify.csv still lists every saved method
+python -m eval.eval_classify --models gemma4           # only the remote Gemma (needs LLM_BASE_URL and LLM_API_KEY)
 python -m eval.compare                                 # confidence intervals of the differences (paired bootstrap)
 python -m eval.eval_agent --models phi qwen3           # agent with tools vs the same model without tools (needs classified news)
 python -m eval.eval_agent --models phi qwen3 --legacy  # the agent before the fixes (no tool-result fallback, no repeat guard, hard digest cut); run in the same session
@@ -118,6 +119,9 @@ not for the agent or summaries, because it does not generate text. It returns th
 probabilities and a confidence value, which `eval/results/jev.json` keeps for every item.
 `/v1/models` only lists the aliases `jev-latest` / `jev-preview`, but every response names the exact build
 (`jev-1.14.0` on 2026-12-01); it is saved as `model_version` in `eval/results/jev.json`. Put it and the run date into the report.
+
+**Remote Gemma** (`src/remote.py`, `REMOTE_MODELS` in `config/runtime.py`) runs on a server with an OpenAI-compatible API.
+It is used only in the classification comparison (`--models gemma4`), with the same prompt as the local LLMs.
 
 ## 4. Run on a schedule
 
