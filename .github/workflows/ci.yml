@@ -40,7 +40,7 @@ jobs:
 
       - name: Import smoke test (all modules import without llama_cpp)
         run: |
-          python -c "import config.config, config.env, config.runtime, src.ingest, src.jev, src.classify, src.digest, src.tools, src.agent, src.llm, src.run_daily, src.scheduler, src.chat, web.server, eval.eval_classify, eval.eval_agent, eval.compare, eval.make_tables"
+          python -c "import config.config, config.env, config.runtime, src.ingest, src.jev, src.remote, src.classify, src.digest, src.tools, src.agent, src.llm, src.run_daily, src.scheduler, src.chat, web.server, eval.eval_classify, eval.eval_agent, eval.compare, eval.make_tables"
 
       - name: Run tests
         run: python -m pytest -q

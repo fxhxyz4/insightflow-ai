@@ -7,7 +7,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 
 from config.config import CATEGORIES, ROOT
 from config.env import load_env
-from config.runtime import MODELS
+from config.runtime import MODELS, REMOTE_MODELS
 from src.classify import LLMClassifier, build_baseline, load_articles
 
 LABELSET = ROOT / "eval" / "labelset.csv"
@@ -96,6 +96,25 @@ def run_jev(test, results):
     print(f"Jev: версія {clf.model_version}, вхідних токенів {clf.input_tokens}")
 
 
+def run_remote(name, test, results):
+    from src.remote import RemoteLLM
+
+    try:
+        llm = RemoteLLM(name)
+        t0 = time.time()
+        preds = LLMClassifier(llm).predict(test["text"], progress=True)
+    except Exception as e:
+        print(f"\n!!! Модель '{name}' недоступна: {type(e).__name__}: {e}")
+        return
+    extra = {
+        "seconds_per_item": round((time.time() - t0) / max(len(test), 1), 3),
+        "model_version": llm.model_version,
+        "input_tokens": llm.input_tokens,
+        "constrained_output": llm.constrained,
+    }
+    results.append(report(f"llm_{name}", test, preds, extra))
+
+
 def main():
     global RESULTS
     ap = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
@@ -103,8 +122,8 @@ def main():
         "--models",
         nargs="*",
         default=[],
-        choices=[*MODELS, "jev"],
-        help="моделі для порівняння: локальні LLM та/або jev (хмара TypeSafe, потрібен TYPESAFE_API_KEY)",
+        choices=[*MODELS, *REMOTE_MODELS, "jev"],
+        help="моделі для порівняння: локальні LLM, jev (потрібен TYPESAFE_API_KEY), gemma4 (потрібні LLM_BASE_URL і LLM_API_KEY)",
     )
     ap.add_argument("--limit", type=int, default=None, help="взяти лише перші N тестових новин (для проби)")
     args = ap.parse_args()
@@ -138,6 +157,9 @@ def main():
     for name in args.models:
         if name == "jev":
             run_jev(test, results)
+            continue
+        if name in REMOTE_MODELS:
+            run_remote(name, test, results)
             continue
         try:
             from src.llm import LLM

@@ -8,6 +8,8 @@ def no_real_jev(monkeypatch):
         "TYPESAFE_BASE_URL",
         "TYPESAFE_DEFAULT_MODEL",
         "JEV_MIN_CONFIDENCE",
+        "LLM_BASE_URL",
+        "LLM_API_KEY",
         "MODEL",
         "CLASSIFIER",
     ):
