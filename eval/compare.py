@@ -10,6 +10,7 @@ from src.classify import load_articles
 RESULTS = ROOT / "eval" / "results"
 LABELSET = ROOT / "eval" / "labelset.csv"
 BASELINE = "baseline_tfidf_logreg"
+PAIR = ("llm_gemma4", "jev")
 N_BOOT = 2000
 
 
@@ -74,6 +75,22 @@ def analyse(name, mask, y, P, rng):
     return rows
 
 
+def compare_pair(y, P, first, second):
+    a, b = P[first] == y, P[second] == y
+    diff = a.astype(int) - b.astype(int)
+    rng = np.random.default_rng(SEED)
+    lo, hi = ci([diff[rng.integers(0, len(y), len(y))].mean() for _ in range(N_BOOT)])
+    return {
+        "first": first,
+        "second": second,
+        "n": len(y),
+        "d_accuracy": f"{diff.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]",
+        "only_first_wrong": int((~a & b).sum()),
+        "only_second_wrong": int((a & ~b).sum()),
+        "both_wrong": int((~a & ~b).sum()),
+    }
+
+
 def main():
     ids, y, P, origin = load()
     print(f"Спільних тестових новин у всіх методів: {len(ids)}; методи: {list(P)}")
@@ -91,6 +108,11 @@ def main():
     pd.set_option("display.width", 250)
     print(table.to_string(index=False))
     print("\n* = інтервал різниці з baseline не містить 0 (різниця виходить за межі шуму вибірки).")
+    if all(m in P for m in PAIR):
+        pair = pd.DataFrame([compare_pair(y, P, *PAIR)])
+        pair.to_csv(RESULTS / "compare_pair.csv", index=False)
+        print("\nПряме порівняння:")
+        print(pair.to_string(index=False))
 
 
 if __name__ == "__main__":

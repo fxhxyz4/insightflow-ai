@@ -93,3 +93,15 @@ def test_agent_tables_list_fallbacks(tmp_path, monkeypatch):
     monkeypatch.setattr(make_tables, "RESULTS", tmp_path)
     parts = make_tables.agent_tables()
     assert any("Таблиця 4а" in p and "build_digest(marketing)" in p for p in parts)
+
+
+def test_compare_pair_counts_disagreements():
+    import numpy as np
+
+    from eval.compare import compare_pair
+
+    y = np.array(["a", "a", "b", "b"])
+    P = {"m1": np.array(["a", "b", "b", "a"]), "m2": np.array(["a", "a", "b", "a"])}
+    row = compare_pair(y, P, "m1", "m2")
+    assert (row["only_first_wrong"], row["only_second_wrong"], row["both_wrong"]) == (1, 0, 1)
+    assert row["d_accuracy"].startswith("-0.250")
