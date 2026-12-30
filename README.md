@@ -10,6 +10,9 @@
 ![CPU only](https://img.shields.io/badge/runs%20on-CPU%20only-lightgrey)
 
 A scheduled news digest agent (topic: Agentic AI).
+
+**Тема курсової роботи:** Розробка агента для автоматизованого формування періодичного дайджесту новин за розкладом
+
 RSS feeds ▶ category classification ▶ ReAct agent with tools ▶ periodic report.
 
 - **Classification baseline:** TF-IDF + logistic regression (trained on weak labels from topic-specific feeds).
