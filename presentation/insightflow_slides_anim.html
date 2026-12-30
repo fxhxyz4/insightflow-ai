@@ -44,7 +44,7 @@ svg{display:block;overflow:visible}svg text{font-family:Inter,sans-serif}
 .on .tc.r.go{transition:opacity .6s calc(var(--d)*1ms),transform .8s var(--e) calc(var(--d)*1ms),background .4s,color .4s}.tc.act{background:var(--ink);color:#fff}.tc.act span{color:#b9c8ea}.tc.act svg{stroke:#7fc0ff}
 .big+.lab{margin-top:12px}</style></head><body><div id="bg"></div><div id="st">
 
-<section class="s" data-dk><canvas id="cv" width="1280" height="720"></canvas><div class="t1"><h1><span id="ty"></span><i></i></h1><p class="r" style="--d:900">Агентний штучний інтелект: агент-дайджест новин за розкладом, що формує періодичний звіт</p><p class="w r" style="--d:1200">Виконав: курсант групи 241 Вітвіцький О. В.</p></div></section>
+<section class="s" data-dk><canvas id="cv" width="1280" height="720"></canvas><div class="t1"><h1><span id="ty"></span><i></i></h1><p class="r" style="--d:900">Розробка агента для автоматизованого формування періодичного дайджесту новин за розкладом</p><p class="w r" style="--d:1200">Виконав: курсант групи 241 Вітвіцький О. В.</p></div></section>
 
 <section class="s"><h2 class="r">Постановка задачі</h2><p class="sub r" style="--d:120">Агент, який за розкладом збирає новини, класифікує їх і відповідає на запити користувача.</p>
 <div class="q"><div class="qc r" style="--d:300"><h3>Який метод найкраще визначає тему новини?</h3><div style="height:12px"></div>
@@ -54,7 +54,7 @@ svg{display:block;overflow:visible}svg text{font-family:Inter,sans-serif}
 <section class="s"><h2 class="r">Система</h2><svg id="pipe" width="1136" height="330" viewBox="0 0 1136 330" style="margin-top:36px"></svg>
 <div class="facts"><div class="r" style="--d:900"><b>07:00 і 19:00</b><span>запуск за розкладом, systemd або Docker</span></div><div class="r" style="--d:1050"><b>Консоль і веб</b><span>видно кожен крок агента</span></div><div class="r" style="--d:1200"><b>55 тестів</b><span>знімки даних, фіксований seed, CI</span></div></div></section>
 
-<section class="s"><h2 class="r">Дані</h2><p class="sub r" style="--d:100">Ручна розмітка за заголовком і описом, без назви джерела.</p><div id="df" style="position:absolute;inset:0"></div>
+<section class="s"><h2 class="r">Дані</h2><p class="sub r" style="--d:100">Попередня розмітка Gemini, потім ручна перевірка кожної новини.</p><div id="df" style="position:absolute;inset:0"></div>
 <div style="position:absolute;left:72px;top:210px;width:270px"><div class="big num" id="dn">0</div><p class="lab" id="dl" style="margin-top:10px;min-height:80px"></p></div>
 <p class="note r" style="--d:3000">У базі 1951 новина на 4 грудня. Тестові новини виключено з навчання baseline.</p></section>
 
@@ -81,7 +81,7 @@ svg{display:block;overflow:visible}svg text{font-family:Inter,sans-serif}
 <div class="pn b r" style="--d:450"><h3>Без інструментів: вигадка</h3><p id="fk" style="min-height:240px"></p><p class="r" style="--d:4200;color:var(--bad);font-weight:650">Жодної новини з бази, джерел немає</p></div></div></section>
 
 <section class="s" data-dk><h2 class="r">Висновки</h2><div class="k"><div class="r" style="--d:200"><div class="big num" data-n="0.912" data-f="3">0</div><p>Gemma 4 26B, сервер кафедри. Baseline: 0,745</p></div><div class="r" style="--d:350"><div class="big num" data-n="0.905" data-f="3">0</div><p>Jev, обрано для щоденного звіту: дає впевненість</p></div><div class="r" style="--d:500"><div class="big num" data-n="30" data-f="0" data-x="/30">0</div><p>Агент на Qwen3 з інструментами. Без них 0/30</p></div></div>
-<div class="lim"><div class="r" style="--d:1500"><b>Обмеження</b>137 новин, один розмітник, 30 шаблонних запитів, стрічки англомовні</div><div class="r" style="--d:1700"><b>Далі</b>Більша вибірка, україномовні джерела, надсилання звіту в Telegram</div></div><p class="r" style="--d:2100;font-size:28px;font-weight:650;margin-top:56px">Дякую за увагу</p></section>
+<div class="lim"><div class="r" style="--d:1500"><b>Обмеження</b>137 новин, перевіряла одна людина, 30 шаблонних запитів, стрічки англомовні</div><div class="r" style="--d:1700"><b>Далі</b>Більша вибірка, україномовні джерела, надсилання звіту в Telegram</div></div><p class="r" style="--d:2100;font-size:28px;font-weight:650;margin-top:56px">Дякую за увагу</p></section>
 
 </div><div id="bar"></div><div id="pg"></div>
 <script>
@@ -114,7 +114,7 @@ const E=[
  (function f(n){if(k!==tok)return;const dt=Math.min(50,n-last);last=n;for(const p of P){p.t+=dt/5200;if(p.t>1.02)p.t-=1.12;const x=Math.max(-20,p.t*1136);if(p.d&&x>dx){const u=(x-dx)/230;p.e.setAttribute('cx',dx);p.e.setAttribute('cy',Y+H/2+Math.min(1,u)*150);p.e.setAttribute('fill','#c8372d');p.e.setAttribute('opacity',u>=1?0:1-u*u)}else{p.e.setAttribute('cx',x);p.e.setAttribute('cy',Y+H/2);p.e.setAttribute('fill',x>3*(w+gp)+w/2?'#0f8f6b':'#1f5fd0');p.e.setAttribute('opacity',p.t<0||p.t>1?0:1)}}requestAnimationFrame(f)})(last)},
 ()=>{const b=$('#df');b.textContent='';rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(7);const c=[['world',43],['science',24],['programming',20],['marketing',18],['economics',17],['design',15]],ds=[];
  for(let i=0;i<184;i++){const d=document.createElement('div');d.className='dot';d.style.opacity=0;d.style.transform=`translate(${420+rnd()*760}px,${-60-rnd()*200}px)`;b.appendChild(d);ds.push(d)}
- const n=$('#dn'),l=$('#dl');l.textContent='новини розмічено вручну';tw(900,200,t=>n.textContent=Math.round(184*t));
+ const n=$('#dn'),l=$('#dl');l.textContent='новини розмічено і перевірено';tw(900,200,t=>n.textContent=Math.round(184*t));
  at(150,()=>ds.forEach((d,i)=>{d.style.transitionDelay=(i*3)+'ms';d.style.opacity=1;d.style.transform=`translate(${420+(i%23)*33}px,${230+Math.floor(i/23)*36}px)`}));
  const ot=new Set();{let s=5;while(ot.size<47){s=s*16807%2147483647;ot.add(s%184)}}
  at(1800,()=>{ds.forEach((d,i)=>{if(ot.has(i)){d.style.transitionDelay='0ms';d.style.background='#c8372d'}});l.textContent='47 поза темами, наприклад спорт'});
